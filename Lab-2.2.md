@@ -22,3 +22,6 @@
 
 
 # Zac
+![Screenshot 2025-03-03 090857](https://github.com/user-attachments/assets/89fcd48e-721b-4bcb-9b7e-949ed6cda041)
+![Screenshot 2025-03-03 092154](https://github.com/user-attachments/assets/9c02c039-7430-4a7c-929b-15e458bccb48)
+* Agent has been set up. On both app-e and db-e. Highlighted commands in second screenshot show the commands to get it working
