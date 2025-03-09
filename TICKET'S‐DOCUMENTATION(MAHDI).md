@@ -1,7 +1,11 @@
 ### TICKET Id:111
 * I have connected to the server through ssh using the public IP assigned to the vm SSH access confirmed and documented.
+![image](https://github.com/user-attachments/assets/87d29933-64e5-4a25-9c4c-99f9718ca893)
+
 
 * Default passwords updated on all servers. and here is a screenshot of it.
+![image](https://github.com/user-attachments/assets/b91f2571-ff79-4069-914c-be10431995af)
+
 
 
 ### TICKET Id:126
