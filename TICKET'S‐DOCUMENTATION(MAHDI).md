@@ -1,1 +1,15 @@
-TICKET-1
+### TICKET Id:111
+* I have connected to the server through ssh using the public IP assigned to the vm SSH access confirmed and documented.
+
+* Default passwords updated on all servers. and here is a screenshot of it.
+
+
+### TICKET Id:126
+
+Based on the server information provided to use during the class I have changed the name of the servers and here are the screenshot and documentation for it:
+
+Database servers: Prompt = Db
+Backup servers: Prompt = Backup
+Management servers: Prompt = Mgmt
+Application servers: Prompt = Apps
+You can use abbreviations for example if you are in group-e, use hostnames like apps-e, backup-e, db-e, mgmt-e.
