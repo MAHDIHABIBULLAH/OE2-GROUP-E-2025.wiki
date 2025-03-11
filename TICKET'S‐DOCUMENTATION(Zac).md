@@ -36,7 +36,7 @@
 # Ticket ???
 
 ![Screenshot 2025-03-12 082400](https://github.com/user-attachments/assets/e6a515b4-ab3f-4639-aa6d-036a1dd956a9)
-
+[1] Creating the structure for the MariaDB Puppet Modules
 
 ![Screenshot 2025-03-12 082316](https://github.com/user-attachments/assets/18d03ff7-ed45-4131-bd0d-da46d277c1a6)
-
+[2] Creating the directories to initialize puppet config for MariaDB
