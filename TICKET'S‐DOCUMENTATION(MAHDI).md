@@ -17,3 +17,9 @@ Backup servers: Prompt = Backup
 Management servers: Prompt = Mgmt
 Application servers: Prompt = Apps
 You can use abbreviations for example if you are in group-e, use hostnames like apps-e, backup-e, db-e, mgmt-e.
+here are the screenshot of the results:
+![image](https://github.com/user-attachments/assets/9b17aa86-d6e0-43cd-a6dc-79152e3629db)
+![image](https://github.com/user-attachments/assets/0abacb8d-30dd-425f-acd3-0c0c3cd3cc43)
+![image](https://github.com/user-attachments/assets/b331ffd6-ac89-45eb-9ffb-00f180f60d49)
+![image](https://github.com/user-attachments/assets/96582460-6113-4c28-92f9-057cdaee3fec)
+
