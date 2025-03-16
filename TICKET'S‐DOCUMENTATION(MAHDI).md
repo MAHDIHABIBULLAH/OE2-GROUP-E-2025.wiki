@@ -68,4 +68,10 @@ sudo /opt/puppetlabs/bin/puppet agent --test
 ```
 ![image](https://github.com/user-attachments/assets/0c3d95e4-c31a-4bd6-9176-fcd1a88c5a12)
 
+# TICKER ID : 173
+* In this ticket I have to make sure that puppet is configured in the rest of the server and I have done the testing part for ** backup-e ** server:
+![image](https://github.com/user-attachments/assets/3a832358-eb3d-42b0-aad1-1889661a7a11)
+![image](https://github.com/user-attachments/assets/a617d284-93b4-44f1-9f5a-567acf5bc940)
+
+
 
