@@ -69,7 +69,11 @@ sudo /opt/puppetlabs/bin/puppet agent --test
 ![image](https://github.com/user-attachments/assets/0c3d95e4-c31a-4bd6-9176-fcd1a88c5a12)
 
 # TICKER ID : 173
-* In this ticket I have to make sure that puppet is configured in the rest of the server and I have done the testing part for ** backup-e ** server:
+* In this ticket I have to make sure that puppet is configured in the rest of the server and I have done the testing part for ** backup-e ** server to do this I have to add the following line of code in the mgmt-e server in the site.pp:
+![image](https://github.com/user-attachments/assets/ca4ba9c7-27d1-41ff-b6ac-91e3e7776e48)
+* Now I have to test the ssl certificate if its working for the mgmt-e server:
+![image](https://github.com/user-attachments/assets/2fc3e6ce-ffd3-4120-bc40-5157fd565449)
+* As we can see the ssl certificate has been assigned to the mgmt-e server which is the puppet client we will now test the backup-e server:
 ![image](https://github.com/user-attachments/assets/3a832358-eb3d-42b0-aad1-1889661a7a11)
 ![image](https://github.com/user-attachments/assets/a617d284-93b4-44f1-9f5a-567acf5bc940)
 
