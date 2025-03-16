@@ -77,5 +77,58 @@ sudo /opt/puppetlabs/bin/puppet agent --test
 ![image](https://github.com/user-attachments/assets/3a832358-eb3d-42b0-aad1-1889661a7a11)
 ![image](https://github.com/user-attachments/assets/a617d284-93b4-44f1-9f5a-567acf5bc940)
 
+# TICKET ID:196
+ To resolve this ticket I have taken the following measures ands steps:
+* I created the module directory structure using the following command:
+```
+sudo mkdir -p /etc/puppetlabs/code/modules/ntp_service/{manifests,files,templates}
+```
+* Created the init.pp file using the following command:
+```
+sudo touch /etc/puppetlabs/code/modules/ntp_service/manifests/init.pp
+```
+* Edit the init.pp file and entered the following block of code: 
+```
+class ntp_service {
+include ntp_service::install, ntp_service::config, ntp_service::service
+}
+class ntp_service::install {
+package { "ntp":
+ensure => present,
+}
+}
+class ntp_service::config {
+if $hostname == "mgmt-x" {
+$restrict = "restrict 10.25.0.0 mask 255.255.0.0 nomodify notrap"
+$server = "server 127.127.1.0"
+$fudge = "127.127.1.0 stratum 10"
+} else {
+$restrict = ""
+$server = "server mgmt-x prefer"
+$fudge = ""
+}
+file { "/etc/ntp.conf":
+ensure => present,
+owner => "root",
+group => "root",
+mode => "0444",
+content => template("ntp_service/ntp.conf.erb"),
+}
+}
+class ntp_service::service {
+service { "ntp":
+ensure => running,
+enable => true,
+}
+}
+```
+![image](https://github.com/user-attachments/assets/ad47351e-a3aa-487c-ae53-53c0b92ceadb)
+
+* Now to apply the module we have to add the following line of code in our /etc/puppetlabs/code/manifests/site.pp :
+```
+include ntp_services
+```
+
+
 
 
