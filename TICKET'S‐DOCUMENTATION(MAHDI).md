@@ -23,7 +23,7 @@ here are the screenshot of the results:
 ![image](https://github.com/user-attachments/assets/b331ffd6-ac89-45eb-9ffb-00f180f60d49)
 ![image](https://github.com/user-attachments/assets/96582460-6113-4c28-92f9-057cdaee3fec)
 
-# Ticket:142
+# TICKET ID:142
 
  Set Up Puppet Master:
 o Configure the management server as the Puppet master.
@@ -50,12 +50,22 @@ sudo dpkg -i puppet7-release-jammy.deb
 sudo apt update
 ```
 ![image](https://github.com/user-attachments/assets/af258ee7-e85f-4ddb-894b-ea923ea54df7)
-
-*Edit the puppet config file
-![image](https://github.com/user-attachments/assets/1ad22308-380a-4d10-9ce7-3554e82a5331)
-
-
 ![image](https://github.com/user-attachments/assets/12ddae4c-0998-4e3c-9517-a16303f7d7f7)
 ![image](https://github.com/user-attachments/assets/602bc78e-bf63-4d4f-8b63-dee484ce37d0)
+
+*Edit the puppet config file:
+
+![image](https://github.com/user-attachments/assets/1ad22308-380a-4d10-9ce7-3554e82a5331)
+
+* Restart the puppet master with the following command:
+```
+sudo systemctl start puppetserver
+sudo systemctl enable puppetserver
+```
+* Check is puppet is running in the mgmt-e server with the following command:
+```
+sudo /opt/puppetlabs/bin/puppet agent --test
+```
 ![image](https://github.com/user-attachments/assets/0c3d95e4-c31a-4bd6-9176-fcd1a88c5a12)
+
 
