@@ -129,6 +129,12 @@ enable => true,
 include ntp_services
 ```
 
+# TICKET ID: 207
 
+* For this ticket I have done the verification part if mysql is running in my db-e server:
+![image](https://github.com/user-attachments/assets/6799a863-a051-4fd8-8d52-e21afe9b2e05)
+![image](https://github.com/user-attachments/assets/00248425-7e47-4ad7-831c-d03c23aecc4b)
+![image](https://github.com/user-attachments/assets/7f35dad2-fda0-4752-aea0-852761f9ee62)
+![image](https://github.com/user-attachments/assets/7f645cf7-3f70-4d27-ad6a-cc09ab524264)
 
 
