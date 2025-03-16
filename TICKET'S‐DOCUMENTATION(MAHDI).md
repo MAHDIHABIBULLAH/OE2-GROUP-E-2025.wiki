@@ -1,4 +1,4 @@
-### TICKET Id:111
+# TICKET Id:111
 * I have connected to the server through ssh using the public IP assigned to the vm SSH access confirmed and documented.
 ![image](https://github.com/user-attachments/assets/87d29933-64e5-4a25-9c4c-99f9718ca893)
 
@@ -8,7 +8,7 @@
 
 
 
-### TICKET Id:126
+# TICKET Id:126
 
 Based on the server information provided to use during the class I have changed the name of the servers and here are the screenshot and documentation for it:
 
@@ -22,4 +22,40 @@ here are the screenshot of the results:
 ![image](https://github.com/user-attachments/assets/0abacb8d-30dd-425f-acd3-0c0c3cd3cc43)
 ![image](https://github.com/user-attachments/assets/b331ffd6-ac89-45eb-9ffb-00f180f60d49)
 ![image](https://github.com/user-attachments/assets/96582460-6113-4c28-92f9-057cdaee3fec)
+
+# Ticket:142
+
+ Set Up Puppet Master:
+o Configure the management server as the Puppet master.
+o Install and configure Puppet server software.
+
+
+I have setup puppet master in the mgmt-e server which is the management server and have configured it to be able to connect to the puppet client (backup-e, db-e and app-e)servers here are the screenshot and steps of what I have done:
+* I have prepared the server by updating it first using the following command:
+```
+sudo apt update && sudo apt upgrade
+```
+* added the hosts entries in the /etc/hosts:
+![image](https://github.com/user-attachments/assets/b35b17dd-eb6f-46e4-b9be-6aeb402fbff8)
+* I have pinged the hosts to check if its functioning properly as is able to reach the client servers
+ 
+![image](https://github.com/user-attachments/assets/41c1cec0-cfbf-4f84-9668-c18ab09445c3)
+![image](https://github.com/user-attachments/assets/e876f68c-781b-41a4-8962-df6276c88335)
+![image](https://github.com/user-attachments/assets/07de993e-07b9-4eb0-b561-a99a359d1599)
+
+* Added the puppet repository using the following command:
+```
+wget https://apt.puppetlabs.com/puppet7-release-jammy.deb
+sudo dpkg -i puppet7-release-jammy.deb
+sudo apt update
+```
+![image](https://github.com/user-attachments/assets/af258ee7-e85f-4ddb-894b-ea923ea54df7)
+
+*Edit the puppet config file
+![image](https://github.com/user-attachments/assets/1ad22308-380a-4d10-9ce7-3554e82a5331)
+
+
+![image](https://github.com/user-attachments/assets/12ddae4c-0998-4e3c-9517-a16303f7d7f7)
+![image](https://github.com/user-attachments/assets/602bc78e-bf63-4d4f-8b63-dee484ce37d0)
+![image](https://github.com/user-attachments/assets/0c3d95e4-c31a-4bd6-9176-fcd1a88c5a12)
 
