@@ -40,3 +40,23 @@
 
 ![Screenshot 2025-03-12 082316](https://github.com/user-attachments/assets/18d03ff7-ed45-4131-bd0d-da46d277c1a6)
 [2] Creating the directories to initialize puppet config for MariaDB
+
+
+
+
+#215  - Set Up Nagios Monitoring Using Puppet Module- 
+
+![Screenshot 2025-03-19 080620](https://github.com/user-attachments/assets/565ebaa6-d36f-4f5a-9d38-334824e89ee4)
+[1] Initial tests show its not working. 
+
+![Screenshot 2025-03-19 084812](https://github.com/user-attachments/assets/fa4f7288-8e63-423e-ae61-54bb473a6bdd)
+
+![Screenshot 2025-03-19 084921](https://github.com/user-attachments/assets/305d0d6f-c3d7-4876-9c50-724e4da0ad60)
+![Screenshot 2025-03-19 085128](https://github.com/user-attachments/assets/3ccd50a6-966b-4e52-8c2f-8f3f73790fdc)
+![Screenshot 2025-03-19 085207](https://github.com/user-attachments/assets/c549c986-3938-4ee3-9334-5ca809227d0c)
+![Screenshot 2025-03-19 085633](https://github.com/user-attachments/assets/fbd6a827-3967-40e0-a995-42712b56dec5)
+![Screenshot 2025-03-19 090203](https://github.com/user-attachments/assets/c91795dd-e625-4c6b-a4b0-ce50121e22b3)
+![Screenshot 2025-03-19 090418](https://github.com/user-attachments/assets/927e965e-5e2a-49d5-b0dd-a6a66827d81b)
+[2] I Tried a bunch of stuff, it seems fine but I cannot reach it?
+![Screenshot 2025-03-19 091934](https://github.com/user-attachments/assets/00d0179f-5aad-4aaa-a6a9-3e180dab5a37)
+[3] Changing around the permissions required
