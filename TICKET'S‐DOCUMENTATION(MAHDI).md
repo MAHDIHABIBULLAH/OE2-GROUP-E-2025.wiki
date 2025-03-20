@@ -137,7 +137,7 @@ include ntp_services
 ![image](https://github.com/user-attachments/assets/7f35dad2-fda0-4752-aea0-852761f9ee62)
 ![image](https://github.com/user-attachments/assets/7f645cf7-3f70-4d27-ad6a-cc09ab524264)
 
-# TICKET ID: 214
+# TICKET ID: 214 (MAHDI & SOPHIE)
 
 For this ticket me and Sophie collaborated together to get our scripts working properly and efficiently
 
