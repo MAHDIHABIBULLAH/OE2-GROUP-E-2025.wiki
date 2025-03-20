@@ -137,4 +137,103 @@ include ntp_services
 ![image](https://github.com/user-attachments/assets/7f35dad2-fda0-4752-aea0-852761f9ee62)
 ![image](https://github.com/user-attachments/assets/7f645cf7-3f70-4d27-ad6a-cc09ab524264)
 
+# TICKET ID: 214
+
+For this ticket me and Sophie collaborated together to get our scripts working properly and efficiently
+
+### nagios/manifests/init.pp
+```
+class nagios {
+  include nagios::install
+  include nagios::config
+  include nagios::service
+}
+```
+### nagios/manifests/install.pp
+```
+class nagios::install {
+  # Ensure the Nagios group and user exist
+  group { 'nagios':
+    ensure => present,
+  }
+ 
+  user { 'nagios':
+    ensure  => present,
+    gid     => 'nagios',
+    home    => '/var/lib/nagios',
+    managehome => true,
+  }
+ 
+  # Install Nagios and the Puppet Nagios Plugin
+  package { ['nagios4', 'puppetlabs-nagios_core']:
+    ensure => installed,
+  }
+}
+``` 
+### nagios/manifests/service.pp
+```
+class nagios::service {
+  service { 'nagios4':
+    ensure     => running,
+    enable     => true,
+    hasstatus  => true,
+    hasrestart => true,
+  }
+}
+``` 
+### nagios/manifests/config.pp
+```
+class nagios::config {
+  # Manage main Nagios configuration file
+  file { '/etc/nagios4/nagios.cfg':
+    ensure  => file,
+    source  => 'puppet:///modules/nagios/nagios.cfg',
+    owner   => 'nagios',
+    group   => 'nagios',
+    mode    => '0644',
+    require => Package['nagios4'],
+  }
+ 
+  # Manage htpasswd file for Nagios web login
+  file { '/etc/nagios4/htpasswd.users':
+    ensure  => file,
+    content => template('nagios/htpasswd.users.erb'),
+    owner   => 'nagios',
+    group   => 'nagios',
+    mode    => '0640',
+  }
+ 
+  # Ensure the conf.d directory exists
+  file { '/etc/nagios4/conf.d':
+    ensure  => directory,
+    owner   => 'nagios',
+    group   => 'puppet',
+    mode    => '0775',
+  }
+ 
+  # Define a Nagios host to monitor the database server
+  nagios_host { 'db-x.oe2.org.nz':
+    target                => '/etc/nagios4/conf.d/ppt_hosts.cfg',
+    alias                 => 'db',
+    check_period          => '24x7',
+    max_check_attempts    => 3,
+    check_command         => 'check-host-alive',
+    notification_interval => 30,
+    notification_period   => '24x7',
+    notification_options  => 'd,u,r',
+    mode                  => '0444',
+  }
+}
+```
+* The above are the code that we came up with for complete this ticket to install nagios in our management server (mgmt-e) and we have tested it with the command:
+```
+sudo puppet agent --test
+```
+![5f02f74e-f17f-4174-a839-19fec9ae6629](https://github.com/user-attachments/assets/38e83c9d-2315-41af-bd09-14ecd553aa56)
+
+* below are few tests Sophie has done:
+![7235b206-c784-4342-81f0-27586ca1256a](https://github.com/user-attachments/assets/6ec526fd-4ee9-451d-b83b-9e72d6db5149)
+![e01a8975-f967-47ca-a09f-00069c77eefe](https://github.com/user-attachments/assets/a84e9981-7e05-4e4f-bba1-1369b9f86ce7)
+
+
 
