@@ -12,9 +12,20 @@
 
 Based on the server information provided to use during the class I have changed the name of the servers and here are the screenshot and documentation for it:
 
+* To achieve this we will run the following command to rename the servers:
+```
+sudo hostnamectl set-hostname mgmt-e
+sudo hostnamectl set-hostname db-e
+sudo hostnamectl set-hostname backup-e
+sudo hostnamectl set-hostname apps-e
+```
+
 Database servers: Prompt = Db
 Backup servers: Prompt = Backup
 Management servers: Prompt = Mgmt
+![{BE14C6D5-88E5-4C98-8442-081B6C0B5723}](https://github.com/user-attachments/assets/0354a44e-e9f2-46f1-b962-6c422ff10099)
+![{A4832657-58E0-4DDC-86D3-1D45D8751383}](https://github.com/user-attachments/assets/c45a3213-605c-4b00-aef0-a2fc1de8fc85)
+
 Application servers: Prompt = Apps
 You can use abbreviations for example if you are in group-e, use hostnames like apps-e, backup-e, db-e, mgmt-e.
 here are the screenshot of the results:
