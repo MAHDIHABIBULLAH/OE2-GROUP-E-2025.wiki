@@ -77,6 +77,8 @@ sudo systemctl enable puppetserver
 ```
 sudo /opt/puppetlabs/bin/puppet agent --test
 ```
+![{C2C01ECC-8748-491C-8DA1-FF0FDBDE5195}](https://github.com/user-attachments/assets/1e80032b-a034-4fc9-8fb0-9f176c3e1ddd)
+
 ![image](https://github.com/user-attachments/assets/0c3d95e4-c31a-4bd6-9176-fcd1a88c5a12)
 
 # TICKER ID : 173
