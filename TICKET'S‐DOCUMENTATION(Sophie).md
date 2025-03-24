@@ -1,5 +1,125 @@
 #TICKETS
-# #186: Create Node Resources and Develop Basic Module
+# Set Up GitHub OE2 Repository for Your Team and Maintain Comprehensive Documentation
+* I have created a github Repository 
+
+![image](https://github.com/user-attachments/assets/9898d77a-14de-406f-946a-cf390f3e4cdc)
+
+* I have created a wiki 
+
+![dae5b3d2-8015-43fa-8d49-3d16e6b9637b](https://github.com/user-attachments/assets/2d527efd-fbda-4423-b002-4f2fee52f0fc)
+
+# Introduction to Systemd and Lab 2.1 Tasks
+## New password for Db server
+
+![{3ED46ED6-EFF2-4731-A449-0D01C2D78072}](https://github.com/user-attachments/assets/1b0e9c18-a326-4058-b528-18667985ff2f)
+ 
+## Changed db hostname 
+* used command:
+```
+sudo hostnamectl set-hostname db-e
+```
+* restarted the server with :
+```
+ sudo systemctl reboot
+```
+
+![{095C34D2-CA95-4F87-AF46-9D09761498AA}](https://github.com/user-attachments/assets/2cf2a407-c9ed-4a8b-9ff7-37f22c7b7f30)
+
+## New password for shared backup server
+
+![{E7F736D9-B226-4744-BBC4-49009CFD08E8}](https://github.com/user-attachments/assets/84885a72-b05b-4e3d-b2a6-2d4fc1cf5510)
+
+## Changed Shared backup server hostname 
+
+![{8B8E4BC0-C5EF-4013-B57A-A0149A293116}](https://github.com/user-attachments/assets/1e7c3c92-566e-42bd-9a92-88dadc417a5c)
+
+* used command:
+```
+sudo hostnamectl set-hostname backup-e
+```
+* restarted the server with :
+```
+sudo systemctl reboot
+```
+![{EE796132-6D3E-4DE7-933B-8F541FE0F698}](https://github.com/user-attachments/assets/1f928ec7-3ac2-446f-84da-7124ad976e19)
+
+## Add host entries to /etc/hosts on all servers
+* on the db server
+
+![{BC6551E6-15D4-4E35-A420-95FCF1E54AB3}](https://github.com/user-attachments/assets/a97b138b-7b38-41f9-b696-4854a5a26fe8)
+
+*on backup server
+
+![{9764D5CB-4B10-4058-89CD-473079430C79}](https://github.com/user-attachments/assets/56d67a46-464c-4dc1-9517-2f7e17fa4559)
+
+## Installing puppet agent on db server
+* adding puppet repository
+
+![{7B87FFE5-4ABF-45B0-BD7C-0EF01E5472CF}](https://github.com/user-attachments/assets/0c108b5b-7d27-47f3-85c1-a615c633674b)
+
+* Install the Puppet agent package
+
+![{EDCA36C7-8B40-4E28-8CCA-034967A0E2D2}](https://github.com/user-attachments/assets/7ee38966-7046-4f06-9ccb-0294288d5130)
+
+* Configure the Puppet agent
+
+![{3D98829B-A87D-46BF-AB34-8B5B11A7FDE7}](https://github.com/user-attachments/assets/4f0494f5-911c-41c4-a35b-497b30e22146)
+
+* Start and enable the Puppet agent
+
+![{A3EFAFAD-20D5-4248-8614-0642D224E46A}](https://github.com/user-attachments/assets/3cb20f61-e9e0-4dfd-8380-765869683dd4)
+
+## Connect your agent to the puppet server
+![{EC413E73-2003-4106-A866-AC5E0B2C1CF8}](https://github.com/user-attachments/assets/39ecd4e8-b040-4e50-a760-bbe2be18344a)
+
+## Installing puppet agent on backup server
+* adding puppet repository
+```
+wget https://apt.puppet.com/puppet7-release-jammy.deb
+sudo dpkg -i puppet7-release-jammy.deb
+sudo apt update
+```
+
+![{BF380DB0-FD91-4EA5-BAC0-82D2FB130B84}](https://github.com/user-attachments/assets/8d0ae737-53b5-476c-9e28-8d90a7a7d8d0)
+
+
+* Install the Puppet agent package
+```
+sudo apt install puppet-agent -y 
+```
+
+![{A786589A-5989-48F4-9A3F-DEA16B719F20}](https://github.com/user-attachments/assets/dc09d892-c106-4cbb-a148-a4b79117d394)
+
+![{5FD51766-A982-46DF-8B82-8C8851BC2D59}](https://github.com/user-attachments/assets/434127d7-229e-4fdb-b02e-550f8868678c)
+
+
+* Configure the Puppet agent
+```
+sudo nano /etc/puppetlabs/puppet/puppet.conf
+```
+
+![{11478F94-AF83-4A3B-91C0-BB27F34D13F3}](https://github.com/user-attachments/assets/f1a69437-4a46-4e12-bfb3-b69d820fbfff)
+
+
+
+* Start and enable the Puppet agent
+```
+sudo systemctl start puppet
+sudo systemctl enable puppet
+sudo systemctl status puppet
+```
+
+![{B809FDE1-5763-4A87-9B49-F70A1CE58DDA}](https://github.com/user-attachments/assets/382f12d5-9928-49ff-82fd-b81e29a60928)
+
+## Connect your agent to the puppet server
+```
+ sudo /opt/puppetlabs/bin/puppet agent --server=mgmt-e --no-daemonize --verbose --onetime
+```
+![{DF7CF0F1-D126-48DD-8284-A693C93F54D0}](https://github.com/user-attachments/assets/6cdb36b1-5fca-4274-84de-635d70177394)
+
+
+
+# Create Node Resources and Develop Basic Module
 * created the directories using mkdir
  
 ![image](https://github.com/user-attachments/assets/f9521025-a97d-48b4-a6c0-43f92cfdc9c6)
@@ -9,6 +129,7 @@
 * created init.pp and added the text 
 
 ![image](https://github.com/user-attachments/assets/453901a1-7a8b-46f4-ae76-13371cea85a6)
+
 
 # #206: 
 * 
@@ -21,5 +142,3 @@
 ![06f963c9-8210-4058-b89b-e929e626494a](https://github.com/user-attachments/assets/cbec17f5-0ab3-44d1-8318-8b937a381b99)
 
 
-
-wtrhyt
