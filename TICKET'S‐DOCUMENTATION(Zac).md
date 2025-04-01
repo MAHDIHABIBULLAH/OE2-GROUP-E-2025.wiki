@@ -60,3 +60,13 @@
 [2] I Tried a bunch of stuff, it seems fine but I cannot reach it?
 ![Screenshot 2025-03-19 091934](https://github.com/user-attachments/assets/00d0179f-5aad-4aaa-a6a9-3e180dab5a37)
 [3] Changing around the permissions required
+
+
+
+
+# REDO EXISTING LABS
+[1 - Verify SSH Access and Update Passwords.pdf](https://github.com/user-attachments/files/19556864/1.-.Verify.SSH.Access.and.Update.Passwords.pdf)
+[2 - Update Server Hostnames and Prompts.pdf](https://github.com/user-attachments/files/19556865/2.-.Update.Server.Hostnames.and.Prompts.pdf)
+[3 - Set Up Configuration Management System with Puppet.pdf](https://github.com/user-attachments/files/19556868/3.-.Set.Up.Configuration.Management.System.with.Puppet.pdf)
+
+
