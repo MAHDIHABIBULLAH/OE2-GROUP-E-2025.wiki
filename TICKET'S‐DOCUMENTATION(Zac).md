@@ -65,8 +65,10 @@
 
 
 # REDO EXISTING LABS
-[1 - Verify SSH Access and Update Passwords.pdf](https://github.com/user-attachments/files/19556864/1.-.Verify.SSH.Access.and.Update.Passwords.pdf)
-[2 - Update Server Hostnames and Prompts.pdf](https://github.com/user-attachments/files/19556865/2.-.Update.Server.Hostnames.and.Prompts.pdf)
-[3 - Set Up Configuration Management System with Puppet.pdf](https://github.com/user-attachments/files/19556868/3.-.Set.Up.Configuration.Management.System.with.Puppet.pdf)
+##[1 - Verify SSH Access and Update Passwords.pdf](https://github.com/user-attachments/files/19556864/1.-.Verify.SSH.Access.and.Update.Passwords.pdf)
+
+##[2 - Update Server Hostnames and Prompts.pdf](https://github.com/user-attachments/files/19556865/2.-.Update.Server.Hostnames.and.Prompts.pdf)
+
+##[3 - Set Up Configuration Management System with Puppet.pdf](https://github.com/user-attachments/files/19556868/3.-.Set.Up.Configuration.Management.System.with.Puppet.pdf)
 
 
