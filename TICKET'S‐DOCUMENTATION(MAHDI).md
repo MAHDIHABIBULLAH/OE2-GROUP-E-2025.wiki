@@ -250,7 +250,21 @@ sudo puppet agent --test
 
 # TICKET ID: 214
 
+Configure Nagios monitoring
 
+Set up nagios.cfg and define hosts to monitor
+Ensure Puppet manages Nagios configuration files
+Monitor the database server
+
+Add configuration for monitoring the database server
+Ensure Puppet applies configurations
+
+Validate that Puppet applies changes without issues
+Restart the Nagios service after configuration updates
+Test Monitoring
+
+Verify that Nagios is detecting services and hosts correctly
+Check logs for any configuration errors
 
 
 
