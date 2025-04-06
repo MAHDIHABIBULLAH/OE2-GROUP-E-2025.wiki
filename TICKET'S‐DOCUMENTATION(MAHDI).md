@@ -354,6 +354,20 @@ bind-address    = 0.0.0.0
 ![{529A9C1F-42B3-4DC6-994A-7CAEF9D923C7}](https://github.com/user-attachments/assets/aa32f7d4-6188-4f14-9077-154ceeec16fa)
 ![{F8B9987E-2E02-4F75-9862-AA36A220A7DC}](https://github.com/user-attachments/assets/dba5426c-1e1d-4be4-90c7-2efb41009d51)
 
+* Now we close and save the files and run the puppet test command in **mgmt-e** and **db-e**
+```
+sudo /opt/puppetlabs/bin/puppet agent --test
+```
+![{9C2B5CF0-6546-4FCC-9CFA-7FFA53EEA840}](https://github.com/user-attachments/assets/3c1b5b81-17a3-4d71-82a6-9637765fc53d)
+![{C1DC33B3-8F28-4072-8338-84CD3A262F60}](https://github.com/user-attachments/assets/2c6cf741-b147-49ad-9797-df02b32488f6)
+
+* Now lets test and see by restarting mariadb and checking its status:
+```
+sudo systemctl restart mariadb 
+sudo systemctl status mariadb
+```
+![{FFDE56B3-7362-453D-A6DF-BA7714DB05EA}](https://github.com/user-attachments/assets/ed7ea18b-4294-47b3-a179-4cebf7052bf8)
+
 - Testing & Validation:
 • Verify successful checks in Nagios web interface.
 • Confirm alerting works as expected.
