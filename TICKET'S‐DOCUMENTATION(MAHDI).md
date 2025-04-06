@@ -225,7 +225,7 @@ class nagios::config {
   }
  
   # Define a Nagios host to monitor the database server
-  nagios_host { 'db-x.oe2.org.nz':
+  nagios_host { 'db-e':
     target                => '/etc/nagios4/conf.d/ppt_hosts.cfg',
     alias                 => 'db',
     check_period          => '24x7',
