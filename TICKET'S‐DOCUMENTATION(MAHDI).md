@@ -326,5 +326,14 @@ mode => "0444",
 
 ![{937A479C-84C3-41F6-9654-8490DED1A42A}](https://github.com/user-attachments/assets/e3129c38-07f3-431e-847f-5b425bab1463)
 
+* After the following step we will save the file and run the following command and restart the services as well
+```
+sudo /opt/puppetlabs/bin/puppet agent --test
+sudo systemctl restart nagios4.service
+sudo systemctl restart apache2.service
+```
+* Here is the results of our configuration:
+
+![{48AB60C4-5BFB-4E3E-AC0E-EF7C59A7B768}](https://github.com/user-attachments/assets/a0ff73e6-e252-4b00-8499-e254973cba2b)
 
 
