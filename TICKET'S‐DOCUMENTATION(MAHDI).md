@@ -336,4 +336,29 @@ sudo systemctl restart apache2.service
 
 ![{48AB60C4-5BFB-4E3E-AC0E-EF7C59A7B768}](https://github.com/user-attachments/assets/a0ff73e6-e252-4b00-8499-e254973cba2b)
 
+# TICKET ID: 239
+Tasks Summary:
+
+- Diagnose Monitoring Failure:
+• Review current Nagios MariaDB check configuration
+• Examine service check logs and error messages
+• Verify MariaDB server accessibility and credentials
+
+To achieve this tasks lets do the following steps:
+
+* First of all lets go and look into the mariadb files in the following directory **"/etc/puppetlabs/code/modules/mariadb/files"** and we can see that there is a file name **"50-server.cnf"** Created by **sophie** lets review this and see will find a line where it says **bind address** we need it to change it to:
+```
+bind-address    = 0.0.0.0
+
+```
+![{529A9C1F-42B3-4DC6-994A-7CAEF9D923C7}](https://github.com/user-attachments/assets/aa32f7d4-6188-4f14-9077-154ceeec16fa)
+![{F8B9987E-2E02-4F75-9862-AA36A220A7DC}](https://github.com/user-attachments/assets/dba5426c-1e1d-4be4-90c7-2efb41009d51)
+
+- Testing & Validation:
+• Verify successful checks in Nagios web interface.
+• Confirm alerting works as expected.
+
+![{BCA5A14B-66D8-4B56-8938-CC1DFB05CFCD}](https://github.com/user-attachments/assets/f90e1c7d-405a-40e3-8a41-db840ab8af0a)
+
+
 
