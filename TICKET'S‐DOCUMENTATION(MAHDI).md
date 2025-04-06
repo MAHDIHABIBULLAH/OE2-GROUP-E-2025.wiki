@@ -280,8 +280,8 @@ For this ticket I have been assigned to carry out the following tasks:
 Tasks Summary:
 
 - Define Nagios Hosts:
-• Add nagios_host resources for all servers (app-e, backup-e, and mgmt-e).
-• Ensure all host configurations are written to /etc/nagios4/conf.d/ppt_hosts.cfg.
+* Add nagios_host resources for all servers (app-e, backup-e, and mgmt-e).
+* Ensure all host configurations are written to /etc/nagios4/conf.d/ppt_hosts.cfg.
 
 To achieve this task we have to go to the following directory **"/etc/puppetlabs/code/modules/nagios/manifests"** and add the following line of code:
 
