@@ -274,3 +274,57 @@ To test if the configuration has been applied we can view it in the hosted site 
 
 ![{77B0303B-4CB5-4100-AD86-5FFA3EFD2BF9}](https://github.com/user-attachments/assets/fb713c8a-e0ba-40e6-9b1e-57b8bc432781)
 
+# TICKET ID: 230
+
+For this ticket I have been assigned to carry out the following tasks:
+Tasks Summary:
+
+- Define Nagios Hosts:
+• Add nagios_host resources for all servers (app-e, backup-e, and mgmt-e).
+• Ensure all host configurations are written to /etc/nagios4/conf.d/ppt_hosts.cfg.
+
+To achieve this task we have to go to the following directory **"/etc/puppetlabs/code/modules/nagios/manifests"** and add the following line of code:
+
+```
+nagios_host { "mgmt-e":
+target => "/etc/nagios4/conf.d/ppt_hosts.cfg",
+alias => "mgmt",
+check_period => "24x7",
+max_check_attempts => 3,
+check_command => "check-host-alive",
+notification_interval => 30,
+notification_period => "24x7",
+notification_options => "d,u,r",
+mode => "0444",
+}
+
+nagios_host { "apps-e":
+target => "/etc/nagios4/conf.d/ppt_hosts.cfg",
+alias => "apps-e",
+check_period => "24x7",
+max_check_attempts => 3,
+check_command => "check-host-alive",
+notification_interval => 30,
+notification_period => "24x7",
+notification_options => "d,u,r",
+mode => "0444",
+}
+
+nagios_host { "backup-e":
+target => "/etc/nagios4/conf.d/ppt_hosts.cfg",
+alias => "backup-e",
+check_period => "24x7",
+max_check_attempts => 3,
+check_command => "check-host-alive",
+notification_interval => 30,
+notification_period => "24x7",
+notification_options => "d,u,r",
+mode => "0444",
+}
+
+```
+
+![{937A479C-84C3-41F6-9654-8490DED1A42A}](https://github.com/user-attachments/assets/e3129c38-07f3-431e-847f-5b425bab1463)
+
+
+
