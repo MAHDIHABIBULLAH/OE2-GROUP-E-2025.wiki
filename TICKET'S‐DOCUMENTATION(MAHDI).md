@@ -250,21 +250,27 @@ sudo puppet agent --test
 
 # TICKET ID: 214
 
-Configure Nagios monitoring
+For this ticket I have to configure Nagios monitoring by doing the following tasks:
+
 
 Set up nagios.cfg and define hosts to monitor
-Ensure Puppet manages Nagios configuration files
+![{42269E63-0B70-4DA3-BD84-D4869F8450E0}](https://github.com/user-attachments/assets/a7443542-7315-492d-9349-e6fb8a298c2d)
+
+* Ensure Puppet manages Nagios configuration files
 Monitor the database server
 
-Add configuration for monitoring the database server
-Ensure Puppet applies configurations
+* Add configuration for monitoring the database server
+![{41176685-FA9C-4A75-85F8-A2CD8C00D31D}](https://github.com/user-attachments/assets/f003d817-7286-416d-8535-7ba8943137e7)
 
-Validate that Puppet applies changes without issues
+* Ensure Puppet applies configurations
+![image](https://github.com/user-attachments/assets/68e4b28f-43d7-49d8-a531-de87972fef2d)
+
+* Validate that Puppet applies changes without issues
 Restart the Nagios service after configuration updates
-Test Monitoring
+![{EEC68281-F814-468E-9655-4C7C51F60C8B}](https://github.com/user-attachments/assets/39f8751c-7c27-4b03-a005-76509f89f603)
 
-Verify that Nagios is detecting services and hosts correctly
-Check logs for any configuration errors
+* Test Monitoring
+To test if the configuration has been applied we can view it in the hosted site of nagios4 
 
-
+![{77B0303B-4CB5-4100-AD86-5FFA3EFD2BF9}](https://github.com/user-attachments/assets/fb713c8a-e0ba-40e6-9b1e-57b8bc432781)
 
