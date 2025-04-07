@@ -265,3 +265,20 @@ sudo puppet agent --test
 
 ![image](https://github.com/user-attachments/assets/5c9a00f5-c27b-435a-8b3d-204557f040d6)
 
+# #Expand Nagios Monitoring with Puppet
+### Create host groups
+
+![2890fb33-3df3-425a-b7ac-196fb4674fba](https://github.com/user-attachments/assets/fd95c05c-5546-4469-a26d-6696f79d54a9)
+
+### SSH Servers
+
+![5d22b691-e241-4819-93eb-1580b1cbc1f7](https://github.com/user-attachments/assets/3e6d692b-c8b5-45d2-ad53-9572511f2f41)
+
+![80c8c557-a9ce-4112-bf63-beb1d9298bec](https://github.com/user-attachments/assets/7391c57f-d3eb-47fe-95b6-91152d542333)
+
+### Nagios Web
+
+![image](https://github.com/user-attachments/assets/939b4a88-6d80-41e7-bfa5-84aa28581f35)
+
+![image](https://github.com/user-attachments/assets/0c1a4dcb-bc51-4aaa-83a8-1e62330059ed)
+
