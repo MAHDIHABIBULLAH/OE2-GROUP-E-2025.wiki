@@ -131,7 +131,7 @@ sudo systemctl status puppet
 ![image](https://github.com/user-attachments/assets/453901a1-7a8b-46f4-ae76-13371cea85a6)
 
 
-# #206: 
+# #Create and Apply Puppet Module for MariaDB on DB Server 
 * 
 ![a436bc92-70d6-413d-a03e-dab2241e1d58](https://github.com/user-attachments/assets/4d6cd591-53b3-4d5d-beba-ad2142fdd2bf)
 
