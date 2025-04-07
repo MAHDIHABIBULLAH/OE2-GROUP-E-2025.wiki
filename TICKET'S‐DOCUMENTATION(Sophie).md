@@ -1,5 +1,5 @@
 # TICKETS
-# #Set Up GitHub OE2 Repository for Your Team and Maintain Comprehensive Documentation
+# #116 Set Up GitHub OE2 Repository for Your Team and Maintain Comprehensive Documentation
 * I have created a github Repository 
 
 ![image](https://github.com/user-attachments/assets/9898d77a-14de-406f-946a-cf390f3e4cdc)
@@ -8,8 +8,8 @@
 
 ![dae5b3d2-8015-43fa-8d49-3d16e6b9637b](https://github.com/user-attachments/assets/2d527efd-fbda-4423-b002-4f2fee52f0fc)
 
-# #Introduction to Systemd and Lab 2.1 Tasks
-### New password for Db server
+# #136 Introduction to Systemd and Lab 2.1 Tasks
+## New password for Db server
 
 ![{3ED46ED6-EFF2-4731-A449-0D01C2D78072}](https://github.com/user-attachments/assets/1b0e9c18-a326-4058-b528-18667985ff2f)
  
@@ -119,7 +119,7 @@ sudo systemctl status puppet
 
 
 
-# #Create Node Resources and Develop Basic Module
+# #186 Create Node Resources and Develop Basic Module
 * created the directories using mkdir
  
 ![image](https://github.com/user-attachments/assets/f9521025-a97d-48b4-a6c0-43f92cfdc9c6)
@@ -131,7 +131,7 @@ sudo systemctl status puppet
 ![image](https://github.com/user-attachments/assets/453901a1-7a8b-46f4-ae76-13371cea85a6)
 
 
-# #Create and Apply Puppet Module for MariaDB on DB Server 
+# #206 Create and Apply Puppet Module for MariaDB on DB Server 
 * The mariadb::config class manages the configuration of MariaDB. I added the following code to the config.pp file.
 
 ![a436bc92-70d6-413d-a03e-dab2241e1d58](https://github.com/user-attachments/assets/4d6cd591-53b3-4d5d-beba-ad2142fdd2bf)
@@ -154,7 +154,7 @@ include mariadb
 
 ![06f963c9-8210-4058-b89b-e929e626494a](https://github.com/user-attachments/assets/cbec17f5-0ab3-44d1-8318-8b937a381b99)
 
-# Set Up Nagios Monitoring Using Puppet Module 
+# #213 Set Up Nagios Monitoring Using Puppet Module 
 * This was a shared lab, I worked on this with Mahdi 
 ### Module Structure
 
@@ -265,7 +265,7 @@ sudo puppet agent --test
 
 ![image](https://github.com/user-attachments/assets/5c9a00f5-c27b-435a-8b3d-204557f040d6)
 
-# #Expand Nagios Monitoring with Puppet
+# #231 Expand Nagios Monitoring with Puppet
 ### Create host groups
 
 ![2890fb33-3df3-425a-b7ac-196fb4674fba](https://github.com/user-attachments/assets/fd95c05c-5546-4469-a26d-6696f79d54a9)
