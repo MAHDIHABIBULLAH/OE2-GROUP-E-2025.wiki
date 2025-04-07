@@ -1,5 +1,5 @@
 # TICKETS
-### Set Up GitHub OE2 Repository for Your Team and Maintain Comprehensive Documentation
+# #Set Up GitHub OE2 Repository for Your Team and Maintain Comprehensive Documentation
 * I have created a github Repository 
 
 ![image](https://github.com/user-attachments/assets/9898d77a-14de-406f-946a-cf390f3e4cdc)
@@ -8,7 +8,7 @@
 
 ![dae5b3d2-8015-43fa-8d49-3d16e6b9637b](https://github.com/user-attachments/assets/2d527efd-fbda-4423-b002-4f2fee52f0fc)
 
-# Introduction to Systemd and Lab 2.1 Tasks
+# #Introduction to Systemd and Lab 2.1 Tasks
 ### New password for Db server
 
 ![{3ED46ED6-EFF2-4731-A449-0D01C2D78072}](https://github.com/user-attachments/assets/1b0e9c18-a326-4058-b528-18667985ff2f)
@@ -119,7 +119,7 @@ sudo systemctl status puppet
 
 
 
-# Create Node Resources and Develop Basic Module
+# #Create Node Resources and Develop Basic Module
 * created the directories using mkdir
  
 ![image](https://github.com/user-attachments/assets/f9521025-a97d-48b4-a6c0-43f92cfdc9c6)
