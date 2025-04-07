@@ -130,6 +130,35 @@ sudo systemctl status puppet
 
 ![image](https://github.com/user-attachments/assets/453901a1-7a8b-46f4-ae76-13371cea85a6)
 
+# #198 Configure Time Synchronization Across Servers Using Puppet
+## Here is the ntp running 
+
+![51534a0f-902b-4cfc-b203-22db2d524ea8](https://github.com/user-attachments/assets/0dd6c793-d5c5-41a3-8ec7-17413f37483f)
+
+## ntpq -p to show what the synchronization on the servers
+
+* db-e server
+
+![cec558cf-fd17-4a26-80da-e6071a99c141](https://github.com/user-attachments/assets/28534821-14e8-4bd4-91db-2cf3f15aa905)
+
+* mgmt-e server
+
+![17c5b55e-cf70-4b0e-9059-f187892279d9](https://github.com/user-attachments/assets/595ee2cf-33a2-454e-8b28-c4dc7f71eefd)
+
+* backup-e server
+
+![17ebc29b-3cb2-4a17-a221-1ae1daf653a1](https://github.com/user-attachments/assets/98e0e664-0aac-463f-9ae2-66eab1c9f0ba)
+
+* apps-e server
+
+![c105e5fb-54e6-4f58-b4f4-062e85f3695e](https://github.com/user-attachments/assets/2f316c15-0ffa-45a4-a367-c483d3eb09e0)
+
+## synchronization across servers
+* The next screenshots show the synchronization of date between 2 servers. the command ```date``` was run at the exact same time and printing the same date and time (done recently as relised i did not prove this in my documentation.)
+
+![9d0a9b55-55ca-4aa9-bae4-1b5053d14364](https://github.com/user-attachments/assets/ebd7a71d-0b3a-4535-bcba-576cff786ae6)
+
+![7607497c-5197-4dba-98f9-4d2b345e5a3e](https://github.com/user-attachments/assets/a67f0dce-e771-41a1-8f39-c2f2445ca575)
 
 # #206 Create and Apply Puppet Module for MariaDB on DB Server 
 * The mariadb::config class manages the configuration of MariaDB. I added the following code to the config.pp file.
