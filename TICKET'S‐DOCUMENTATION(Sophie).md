@@ -311,3 +311,137 @@ sudo puppet agent --test
 
 ![image](https://github.com/user-attachments/assets/0c1a4dcb-bc51-4aaa-83a8-1e62330059ed)
 
+# #249 Configure NRPE for Remote Server Monitoring
+
+
+# #260 Implement Slack Alert Notifications for Nagios Monitoring
+## Set up the Slack plugin for Nagios
+### Install the Perl modules libwww-perl libcrypt-ssleay-perl liblwp-protocolhttps-perl
+* first update 
+``` sudo apt update ```
+* Then install the perl modules
+``` sudo apt-get install libwww-perl libcrypt-ssleay-perl liblwp-protocolhttps-perl```
+
+![2e416cfa-8763-4a52-ae6d-750d5187d6d6](https://github.com/user-attachments/assets/d33eabf8-ce6d-495f-8204-c299022202eb)
+
+### Download the plugin file from https://raw.github.com/tinyspeck/services-examples/master/nagios.pl. 
+``` wget https://raw.github.com/tinyspeck/services-examples/master/nagios.pl ```
+
+### Edit the file to set the values of $opt domain and $opt token as directed by the lecturer.
+* $opt domain ``` operationseng-rck5174.slack.com ```
+* $opt token ``` j1nIe77sGiGKvdsQOP12IwMn ``` 
+
+![40c1f018-0687-444d-ab49-4b7687fa77f5](https://github.com/user-attachments/assets/7670a80e-1db1-454a-b711-aee6da6ce391)
+
+### Copy the file to /usr/lib/nagios/plugins and set its permissions to 0755.
+
+![32200cb6-4208-4931-b341-df8124aadd21](https://github.com/user-attachments/assets/d374eccb-ef56-434e-b813-6760d1c19f54)
+
+### New Directories in /etc/puppetlabs/code/modules 
+
+```
+/nagios_slack_alet
+/manifests/install.pp
+/manifests/config.pp
+/manifests/init.pp
+/templates/slack.cfg.erb
+```
+
+* In the install.pp
+
+```
+class nagios_slack_alert::install {
+ package { ['libwww-perl', 'libcrypt-ssleay-perl', 'liblwp-protocol-https-perl']:
+  ensure => installed,
+ }
+ file {'/user/lib/nagios/plugins/nagios.pl':
+  ensure  => file,
+  mode    => '0755'
+  source  => 'puppet:///modules/nagios_slack_alert/nagios.pl',
+  require => Package['libwww'-perl'],
+ }
+ file { '/etc/nagios-plugins/config/slack.cfg':
+  ensure  => file,
+  content => template('nagios_slack_alert/slack.cfg.erb'),
+  require => File['/usr/lib/nagios/plugins/nagios.pl'],
+ }
+}
+```
+
+![04290d9f-e1d0-4ef7-8635-1d8924e4846e](https://github.com/user-attachments/assets/4c77c797-fb69-45f4-a17b-b1cd2116276a)
+
+* in the config.pp
+
+```
+nagios_contact { ’slack’:
+target => ’/etc/nagios4/conf.d/ppt_contacts.cfg’,
+alias => ’Slack’,
+service_notification_period => ’24x7’,
+host_notification_period => ’24x7’,
+service_notification_options => ’w,u,c,r’,
+host_notification_options => ’d,r’,
+service_notification_commands => ’notify-service-by-slack’,
+host_notification_commands => ’notify-host-by-slack’,
+email => ’root@localhost’,
+}
+```
+
+![86ecc67b-5ae6-4e9b-ad9f-533e737996d4](https://github.com/user-attachments/assets/830be676-4b52-49c9-a8d4-aa4c2158b6f7)
+
+* in the init.pp
+
+```
+class nagios_slack_alert {
+ include nagios_slack_alert::install
+ insclude nagios_slack_alert::config
+}
+```
+
+![3adaf226-0f36-4538-b06a-391f47fc416e](https://github.com/user-attachments/assets/ddf270f6-890a-4fa6-9345-a1a48170352e)
+
+* in the slack.cfg.erb
+### Create a file /etc/nagios-plugins/config/slack.cfg with the following contents: 
+
+```
+define command {
+command_name notify-service-by-slack
+command_line /usr/lib/nagios/plugins/nagios.pl -field slack_channel=#group-e -field \
+HOSTALIAS="$HOSTNAME$" -field SERVICEDESC="$SERVICEDESC$" \
+1
+-field SERVICESTATE="$SERVICESTATE$" -field SERVICEOUTPUT="$SERVICEOUTPUT$" \
+-field NOTIFICATIONTYPE="$NOTIFICATIONTYPE$"
+}
+```
+
+```
+define command {
+command_name notify-host-by-slack
+command_line /usr/lib/nagios/plugins/nagios.pl -field slack_channel=#group-e -field \
+HOSTALIAS="$HOSTNAME$" -field HOSTSTATE="$HOSTSTATE$" \
+-field HOSTOUTPUT="$HOSTOUTPUT$" \
+-field NOTIFICATIONTYPE="$NOTIFICATIONTYPE$"
+}
+```
+
+![f0566b7c-e328-4365-a556-f529f5781e68](https://github.com/user-attachments/assets/2a257350-f55f-440b-8b7a-13bd462844bc)
+
+### create a new file in /ect/nagios4/conf.d called ppt_contacts.cfg
+* Add
+
+![137fe7c6-361c-41de-9aeb-7b75c6d7027a](https://github.com/user-attachments/assets/b394288e-11b3-4806-a91d-975ccb6ce1f0)
+
+### create a new file in /ect/nagios4/conf.d called ppt_contactgroups.cfg
+* Add
+
+![a28710ef-4eaa-446b-b813-a2757d325777](https://github.com/user-attachments/assets/a0db31b0-fbe7-494e-861f-b4d48d3d65e1)
+
+### Include nagois_slack_alert in node
+* Go to your site.pp and add ``` include nagios_slack_alert``` to your mgmt node.
+
+![00a96f5e-fed9-4d85-85c5-23db34694880](https://github.com/user-attachments/assets/c9775dd7-5e8f-4766-ab0a-8505cc6645bd)
+
+### Test alert
+* Here is a screen of a test alert in our slack group
+
+![27daf965-fcb6-4840-b522-75af303e0c5b](https://github.com/user-attachments/assets/30488072-df8f-40ac-a456-08ac8ba8eb45)
+
