@@ -142,16 +142,7 @@ enable => true,
 include ntp_services
 ```
 
-# TICKET ID: 207 <html>
-<body>
-<!--StartFragment-->
-Create and Apply Puppet Module for MariaDB on DB Server
---
-
-
-<!--EndFragment-->
-</body>
-</html>
+# TICKET ID: 207 [Create and Apply Puppet Module for MariaDB on DB Server](https://rt.dataraster.com/Ticket/Display.html?id=207)
 
 * For this ticket I have done the verification part if mysql is running in my db-e server:
 ![image](https://github.com/user-attachments/assets/6799a863-a051-4fd8-8d52-e21afe9b2e05)
@@ -159,7 +150,7 @@ Create and Apply Puppet Module for MariaDB on DB Server
 ![image](https://github.com/user-attachments/assets/7f35dad2-fda0-4752-aea0-852761f9ee62)
 ![image](https://github.com/user-attachments/assets/7f645cf7-3f70-4d27-ad6a-cc09ab524264)
 
-# TICKET ID: 214 (MAHDI & SOPHIE)
+# TICKET ID: 214 (MAHDI & SOPHIE) [Set Up Nagios Monitoring Using Puppet Module](https://rt.dataraster.com/Ticket/Display.html?id=214)
 
 For this ticket me and Sophie collaborated together to get our scripts working properly and efficiently
 
@@ -257,7 +248,7 @@ sudo puppet agent --test
 ![7235b206-c784-4342-81f0-27586ca1256a](https://github.com/user-attachments/assets/6ec526fd-4ee9-451d-b83b-9e72d6db5149)
 ![e01a8975-f967-47ca-a09f-00069c77eefe](https://github.com/user-attachments/assets/a84e9981-7e05-4e4f-bba1-1369b9f86ce7)
 
-# TICKET ID: 214
+# TICKET ID: 239 [Resolve MariaDB Service Check Failures in Nagios](https://rt.dataraster.com/Ticket/Display.html?id=239)
 
 For this ticket I have to configure Nagios monitoring by doing the following tasks:
 
@@ -283,7 +274,7 @@ To test if the configuration has been applied we can view it in the hosted site 
 
 ![{77B0303B-4CB5-4100-AD86-5FFA3EFD2BF9}](https://github.com/user-attachments/assets/fb713c8a-e0ba-40e6-9b1e-57b8bc432781)
 
-# TICKET ID: 230
+# TICKET ID: 230 [Expand Nagios Monitoring with Puppet](https://rt.dataraster.com/Ticket/Display.html?id=230)
 
 For this ticket I have been assigned to carry out the following tasks:
 Tasks Summary:
@@ -345,7 +336,7 @@ sudo systemctl restart apache2.service
 
 ![{48AB60C4-5BFB-4E3E-AC0E-EF7C59A7B768}](https://github.com/user-attachments/assets/a0ff73e6-e252-4b00-8499-e254973cba2b)
 
-# TICKET ID: 239
+# TICKET ID: 239 [Resolve MariaDB Service Check Failures in Nagios](https://rt.dataraster.com/Ticket/Display.html?id=239)
 Tasks Summary:
 
 - Diagnose Monitoring Failure:
