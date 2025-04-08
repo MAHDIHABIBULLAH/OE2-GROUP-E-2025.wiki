@@ -374,5 +374,47 @@ sudo systemctl status mariadb
 
 ![{BCA5A14B-66D8-4B56-8938-CC1DFB05CFCD}](https://github.com/user-attachments/assets/f90e1c7d-405a-40e3-8a41-db840ab8af0a)
 
+# TICKET ID: 248 [Configure NRPE for Remote Server Monitoring](https://rt.dataraster.com/Ticket/Display.html?id=248)
+
+* To complete this task I Have taken the following steps:
+I created a directory named nrpe and add the following line of code in it:
+```
+allowed_hosts=mgmt-e
+
+command[check_root_disk]=/usr/lib/nagios/plugins/check_disk -w 20% -c 10% -p /
+
+```
+![{E4522B69-A5D8-4B9C-8836-8ACBC643B7B8}](https://github.com/user-attachments/assets/345301ae-a37c-4683-b3d5-b7ed50414a38)
+![{ADECAC92-0517-4E8E-8F0E-4A3002F7F673}](https://github.com/user-attachments/assets/d4a2446e-9dab-4ef9-a75d-f67d8cde1b0c)
+
+* I then created a file named nrpe.cfg in the file's directory
+![{2412CF0A-01F3-467A-96A3-94C0F5630D32}](https://github.com/user-attachments/assets/a9d95ea1-81e8-4c98-b057-552b7d34397d)
+
+* In the manifest directory I created a file called init.pp and added the following code in it:
+```
+class nrpe {
+    package { 'nagios-nrpe-server':
+        ensure => installed,
+    }
+
+    service { 'nagios-nrpe-server':
+        ensure     => running,
+        enable     => true,
+        subscribe  => File['/etc/nagios/nrpe.cfg'],
+    }
+
+    file { '/etc/nagios/nrpe.cfg':
+        ensure => file,
+        owner  => 'root',
+        group  => 'root',
+        mode   => '0644',
+        source => 'puppet:///modules/nrpe/nrpe.cfg',
+    }
+}
+
+```
+![{7F171DB1-88B1-4255-A9F8-0A0051C79F70}](https://github.com/user-attachments/assets/fc0a0a5a-cc6f-4a67-8b17-dc2d97b5b414)
+
+![{D61AB1FB-EC8F-4ADE-837C-C95415B19AD2}](https://github.com/user-attachments/assets/b86df184-8d43-4d18-b9fc-4a965ac288cc)
 
 
