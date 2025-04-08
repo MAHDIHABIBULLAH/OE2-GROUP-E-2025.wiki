@@ -417,4 +417,11 @@ class nrpe {
 
 ![{D61AB1FB-EC8F-4ADE-837C-C95415B19AD2}](https://github.com/user-attachments/assets/b86df184-8d43-4d18-b9fc-4a965ac288cc)
 
+# TICKET ID:259 [Implement Slack Alert Notifications for Nagios Monitoring](https://rt.dataraster.com/Ticket/Display.html?id=259)
+
+* To complete this task I done the test for the slack alert system and its working, here are the screenshot of my tasks accomplised:
+![image](https://github.com/user-attachments/assets/c447e02e-32ae-4bba-982f-e6f0f5cf8766)
+![image](https://github.com/user-attachments/assets/a10e8040-d9a6-4245-a0e9-4416707edba9)
+![image](https://github.com/user-attachments/assets/2d6a5397-ab69-4caf-8862-3aeb5060b6f8)
+
 
