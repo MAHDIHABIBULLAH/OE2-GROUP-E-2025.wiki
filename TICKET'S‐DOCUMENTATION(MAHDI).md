@@ -8,7 +8,7 @@
 
 
 
-# TICKET Id:126
+# TICKET Id:126  [Update Server Hostnames and Prompts](https://rt.dataraster.com/Ticket/Display.html?id=126)
 
 Based on the server information provided to use during the class I have changed the name of the servers and here are the screenshot and documentation for it:
 
@@ -34,7 +34,7 @@ here are the screenshot of the results:
 ![image](https://github.com/user-attachments/assets/b331ffd6-ac89-45eb-9ffb-00f180f60d49)
 ![image](https://github.com/user-attachments/assets/96582460-6113-4c28-92f9-057cdaee3fec)
 
-# TICKET ID:142
+# TICKET ID:142  [Set Up Configuration Management System with Puppet](https://rt.dataraster.com/Ticket/Display.html?id=142)
 
  Set Up Puppet Master:
 o Configure the management server as the Puppet master.
@@ -81,7 +81,7 @@ sudo /opt/puppetlabs/bin/puppet agent --test
 
 ![image](https://github.com/user-attachments/assets/0c3d95e4-c31a-4bd6-9176-fcd1a88c5a12)
 
-# TICKER ID : 173
+# TICKER ID : 173  [Expand Puppet Configuration Management System](https://rt.dataraster.com/Ticket/Display.html?id=173)
 * In this ticket I have to make sure that puppet is configured in the rest of the server and I have done the testing part for ** backup-e ** server to do this I have to add the following line of code in the mgmt-e server in the site.pp:
 ![image](https://github.com/user-attachments/assets/ca4ba9c7-27d1-41ff-b6ac-91e3e7776e48)
 * Now I have to test the ssl certificate if its working for the mgmt-e server:
@@ -90,7 +90,7 @@ sudo /opt/puppetlabs/bin/puppet agent --test
 ![image](https://github.com/user-attachments/assets/3a832358-eb3d-42b0-aad1-1889661a7a11)
 ![image](https://github.com/user-attachments/assets/a617d284-93b4-44f1-9f5a-567acf5bc940)
 
-# TICKET ID:196
+# TICKET ID:196  [Configure Time Synchronization Across Servers Using Puppet](https://rt.dataraster.com/Ticket/Display.html?id=196)
  To resolve this ticket I have taken the following measures ands steps:
 * I created the module directory structure using the following command:
 ```
@@ -142,7 +142,16 @@ enable => true,
 include ntp_services
 ```
 
-# TICKET ID: 207
+# TICKET ID: 207 <html>
+<body>
+<!--StartFragment-->
+Create and Apply Puppet Module for MariaDB on DB Server
+--
+
+
+<!--EndFragment-->
+</body>
+</html>
 
 * For this ticket I have done the verification part if mysql is running in my db-e server:
 ![image](https://github.com/user-attachments/assets/6799a863-a051-4fd8-8d52-e21afe9b2e05)
