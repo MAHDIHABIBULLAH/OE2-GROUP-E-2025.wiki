@@ -65,10 +65,20 @@
 
 
 # REDO EXISTING LABS
-##[1 - Verify SSH Access and Update Passwords.pdf](https://github.com/user-attachments/files/19556864/1.-.Verify.SSH.Access.and.Update.Passwords.pdf)
+#[1 - Verify SSH Access and Update Passwords.pdf](https://github.com/user-attachments/files/19556864/1.-.Verify.SSH.Access.and.Update.Passwords.pdf)
 
-##[2 - Update Server Hostnames and Prompts.pdf](https://github.com/user-attachments/files/19556865/2.-.Update.Server.Hostnames.and.Prompts.pdf)
+#[2 - Update Server Hostnames and Prompts.pdf](https://github.com/user-attachments/files/19556865/2.-.Update.Server.Hostnames.and.Prompts.pdf)
 
-##[3 - Set Up Configuration Management System with Puppet.pdf](https://github.com/user-attachments/files/19556868/3.-.Set.Up.Configuration.Management.System.with.Puppet.pdf)
+#[3 - Set Up Configuration Management System with Puppet.pdf](https://github.com/user-attachments/files/19556868/3.-.Set.Up.Configuration.Management.System.with.Puppet.pdf)
+
+#[5 - Create Node Resources and Develop Basic Module.pdf](https://github.com/user-attachments/files/19645917/5.-.Create.Node.Resources.and.Develop.Basic.Module.pdf)
+
+#[6 - Configure Time Synchronization Across Servers Using Puppet.pdf](https://github.com/user-attachments/files/19645920/6.-.Configure.Time.Synchronization.Across.Servers.Using.Puppet.pdf)
+
+#[7 - Create and Apply Puppet Module for MariaDB on DB Server.pdf](https://github.com/user-attachments/files/19645923/7.-.Create.and.Apply.Puppet.Module.for.MariaDB.on.DB.Server.pdf)
+
+#[8 - Set Up Nagios With Puppet.pdf](https://github.com/user-attachments/files/19645932/8.-.Set.Up.Nagios.With.Puppet.pdf)
+
+
 
 
