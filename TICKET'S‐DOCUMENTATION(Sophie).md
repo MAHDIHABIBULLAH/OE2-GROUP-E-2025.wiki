@@ -319,7 +319,46 @@ sudo puppet agent --test
 ![image](https://github.com/user-attachments/assets/0c1a4dcb-bc51-4aaa-83a8-1e62330059ed)
 
 # #249 Configure NRPE for Remote Server Monitoring
+* To complete this task I Have taken the following steps: I created a directory named nrpe and add the following line of code in it:
+```
+allowed_hosts=mgmt-e
 
+command[check_root_disk]=/usr/lib/nagios/plugins/check_disk -w 20% -c 10% -p /
+```
+![image](https://github.com/user-attachments/assets/aca322ce-a504-413d-b144-1d4ab530a5f0)
+
+![image](https://github.com/user-attachments/assets/1b6ec95c-b8d5-45b1-a476-bcbd380f20dc)
+
+* I then created a file named nrpe.cfg in the file's directory 
+
+![image](https://github.com/user-attachments/assets/83892015-911e-4987-81a1-ba91f5203656)
+
+* In the manifest directory I created a file called init.pp and added the following code in it:
+```
+class nrpe {
+    package { 'nagios-nrpe-server':
+        ensure => installed,
+    }
+
+    service { 'nagios-nrpe-server':
+        ensure     => running,
+        enable     => true,
+        subscribe  => File['/etc/nagios/nrpe.cfg'],
+    }
+
+    file { '/etc/nagios/nrpe.cfg':
+        ensure => file,
+        owner  => 'root',
+        group  => 'root',
+        mode   => '0644',
+        source => 'puppet:///modules/nrpe/nrpe.cfg',
+    }
+}
+```
+
+![image](https://github.com/user-attachments/assets/d212b482-9b57-4604-b901-310b8685f00a)
+
+![image](https://github.com/user-attachments/assets/ccf2c85e-7bb7-4950-8743-f11b35bc0110)
 
 # #260 Implement Slack Alert Notifications for Nagios Monitoring
 * Ticket Link: https://rt.dataraster.com/Ticket/Display.html?id=260
