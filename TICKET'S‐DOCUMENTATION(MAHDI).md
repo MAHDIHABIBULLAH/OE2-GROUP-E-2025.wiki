@@ -374,7 +374,7 @@ sudo systemctl status mariadb
 
 ![{BCA5A14B-66D8-4B56-8938-CC1DFB05CFCD}](https://github.com/user-attachments/assets/f90e1c7d-405a-40e3-8a41-db840ab8af0a)
 
-# TICKET ID: 248 [Configure NRPE for Remote Server Monitoring](https://rt.dataraster.com/Ticket/Display.html?id=248)
+# TICKET ID: 248 [Configure NRPE for Remote Server Monitoring](https://rt.dataraster.com/Ticket/Display.html?id=248) (Mahdi & Sophie)
 
 * To complete this task I Have taken the following steps:
 I created a directory named nrpe and add the following line of code in it:
