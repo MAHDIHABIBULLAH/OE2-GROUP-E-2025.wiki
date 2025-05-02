@@ -1,6 +1,6 @@
 # Ticket ID 274 [Implement Prometheus and Grafana Monitoring System](https://rt.dataraster.com/Ticket/Display.html?id=274)
 
-* For this ticket I have got the following tasks to achieve:
+### For this ticket I have got the following tasks to achieve:
 
 * 🔧 Prometheus Setup — Priority: High
 Install Prometheus v2.53.4 on the backup server
