@@ -127,3 +127,99 @@ WantedBy=multi-user.target
 sudo mkdir -p /var/lib/prometheus/data
 sudo chown -R prometheus:prometheus /var/lib/prometheus
 ```
+* After the following commands we will run the following command to reload all the service :
+```
+sudo systemctl daemon-reload
+sudo systemctl start prometheus
+sudo systemctl status prometheus
+```
+![{7A168192-9D09-4BE2-BE1D-E025CD635AAF}](https://github.com/user-attachments/assets/29dd4599-08f8-4ece-b3af-38107f0ec88d)
+
+* Now lets check the web page for prometheus again:
+```
+http://back-up server ip:9090/targets
+```
+![{A9070578-D480-442E-8777-E759A1D2B6A8}](https://github.com/user-attachments/assets/8c03363f-8f9c-43ad-a52f-f7af405bdc36)
+
+## Setting up node exporter:
+
+We will install the node exporter by using the following command:
+
+```
+wget https://github.com/prometheus/node_exporter/releases/download/v1.9.1/node_exporter-1.9.1.linux-amd64.tar.gz
+node_exporter-1.9.1.linux-amd64.tar.gz
+```
+![{BDF3D747-7A6F-4FEA-9118-D3C66DF326DC}](https://github.com/user-attachments/assets/b7a61fe3-39fe-499d-94fc-b5a10e11e0b5)
+
+* Now we will extract it and for doing that we will use the following command:
+
+```
+tar -xvf node_exporter-1.9.1.linux-amd64.tar.gz
+cd node_exporter-1.9.1.linux-amd64
+```
+![{B63AF4B8-BDE7-4D42-8DF1-33D176D70127}](https://github.com/user-attachments/assets/ea117527-3bd5-41db-a01a-18cb6272e958)
+
+* Now we are gonna run the following command in the extracted directory:
+```
+./node_exporter
+```
+![{9742B757-CC56-4986-9D7E-574A986147A2}](https://github.com/user-attachments/assets/ab9c6dff-71e6-4b45-9138-52197bafafec)
+
+![{66948C17-0E82-4634-B901-71F02D7A6074}](https://github.com/user-attachments/assets/0e7f3878-2b11-4e7c-b54c-a0092eb357d0)
+
+* Now we will copy the node_exporter into the following file with the following command:
+```
+cp node_exporter /usr/local/bin/
+```
+![{EC5BF4C2-D0AC-485A-B74A-F8E10502214C}](https://github.com/user-attachments/assets/10c5c75d-73c5-41cf-bce8-9b7eae533cc8)
+
+* Now we will create a systemd file for node_exporter as we did for Prometheus:
+
+```
+sudo nano /etc/systemd/system/node_exporter.service
+```
+and add the following line of code in it:
+```
+[Unit]
+Description=Node Exporter
+After=network.target
+
+[Service]
+User=prometheus
+Group=prometheus
+Type=simple
+ExecStart=/usr/local/bin/node_exporter
+
+[Install]
+WantedBy=multi-user.target
+
+```
+![{3740F216-4D3E-4C26-9E4F-FE2530483A79}](https://github.com/user-attachments/assets/867992c0-88e4-4107-9fb2-9d7f033cc1ef)
+
+* Now we will start and enable using the following commands:
+```
+sudo systemctl daemon-reload
+sudo systemctl start node_exporter
+sudo systemctl enable node_exporter
+sudo ufw allow 9100/tcp
+```
+
+![{8DEB841C-C7A1-4FDC-9FC6-6892BA69AD9E}](https://github.com/user-attachments/assets/55ebf907-ddc5-4b4d-9df1-b7e7d904d599)
+
+* Now lets check if we can start, stop or check the status of node exporter using systemctl commands:
+```
+sudo systemctl status node_exporter.service
+```
+![{696282C2-33C3-41FB-A4A5-ADCBB4702522}](https://github.com/user-attachments/assets/168a2107-eb06-422e-a0bc-f158aee85a59)
+
+* To get Prometheus to use the exporter, we need to configure the new target in its configuration file, prometheus.yml.
+You can see that currently, we only have one job specified in our config file, we need to add the exporter as the second
+job.
+Add the following under the scrape_configs section:
+```
+- job_name: ’node-exporter’
+static_configs:
+- targets: [’localhost:9100’]
+```
+![{66583800-C525-49C3-9D69-10F98192500F}](https://github.com/user-attachments/assets/a94049cd-edb5-4b90-9f1d-cce7b6ecbae3)
+
