@@ -326,6 +326,160 @@ static_configs:
 
 ---
 
-> 📌 **Due Date:** 7th May, 2025  
-> **Priority:** High  
-> **Lab Reference:** Lab 10.2 – MS Teams
+# Ticket 303 
+
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>🧰 Group-E Backup Automation Using Puppet</h1>
+<p>This guide documents the full setup of automated backups using <code inline="">rsync</code> and Puppet for Group-E. It includes SSH setup, script distribution, cron automation, and restore verification.</p>
+<hr>
+<h2>✅ Overview</h2>
+
+Step | Task
+-- | --
+1️⃣ | Set up SSH access to the backup server
+2️⃣ | Organize backup folders on the backup server
+3️⃣ | Prepare rsync scripts for app, db, and mgmt
+4️⃣ | Create a Puppet module to deploy scripts
+5️⃣ | Automate cron jobs using Puppet
+6️⃣ | Apply Puppet on each server
+7️⃣ | Verify backups and test restore
+
+
+<hr>
+<h2>🔐 Step 1: Set Up SSH Access</h2>
+<p>Run on each of your servers (<code inline="">app</code>, <code inline="">db</code>, <code inline="">mgmt</code>):</p>
+<pre><code class="language-bash">ssh-keygen -t rsa -b 4096 -C "group-e"
+cat ~/.ssh/id_rsa.pub | ssh group-e@20.40.64.18 "mkdir -p ~/.ssh &amp;&amp; cat &gt;&gt; ~/.ssh/authorized_keys"
+</code></pre>
+<hr>
+<h2>🗂️ Step 2: Create Backup Folder Structure</h2>
+<p>On the backup server:</p>
+<pre><code class="language-bash">ssh group-e@20.40.64.18
+mkdir -p ~/storage/app ~/storage/db ~/storage/mgmt
+passwd  # change your password
+</code></pre>
+<hr>
+<h2>💻 Step 3: Prepare Backup Scripts</h2>
+<h3>backup-app.sh</h3>
+<pre><code class="language-bash">#!/bin/bash
+TIMESTAMP=$(date +%F_%H-%M)
+rsync -avz -e "ssh -i ~/.ssh/id_rsa" /var/www/html/owncloud/ group-e@20.40.64.18:/home/group-e/storage/app/app-owncloud-$TIMESTAMP/
+rsync -avz -e "ssh -i ~/.ssh/id_rsa" /etc/apache2/ group-e@20.40.64.18:/home/group-e/storage/app/app-apache2-$TIMESTAMP/
+</code></pre>
+<h3>backup-db.sh</h3>
+<pre><code class="language-bash">#!/bin/bash
+TIMESTAMP=$(date +%F_%H-%M)
+mysqldump -u root -p'[your_password]' owncloud &gt; /tmp/owncloud.sql
+rsync -avz -e "ssh -i ~/.ssh/id_rsa" /tmp/owncloud.sql group-e@20.40.64.18:/home/group-e/storage/db/db-owncloudsql-$TIMESTAMP.sql
+</code></pre>
+<h3>backup-mgmt.sh</h3>
+<pre><code class="language-bash">#!/bin/bash
+TIMESTAMP=$(date +%F_%H-%M)
+rsync -avz -e "ssh -i ~/.ssh/id_rsa" /etc/puppet/ group-e@20.40.64.18:/home/group-e/storage/mgmt/mgmt-puppet-$TIMESTAMP/
+rsync -avz -e "ssh -i ~/.ssh/id_rsa" /opt/scripts/ group-e@20.40.64.18:/home/group-e/storage/mgmt/mgmt-scripts-$TIMESTAMP/
+</code></pre>
+<hr>
+<h2>📦 Step 4: Puppet Module Setup</h2>
+<p>Create module:</p>
+<pre><code class="language-bash">cd /etc/puppetlabs/code/environments/production/modules
+puppet module generate group-e-backup
+</code></pre>
+<p>Directory structure:</p>
+<pre><code>backup/
+├── files/
+│   ├── backup-app.sh
+│   ├── backup-db.sh
+│   └── backup-mgmt.sh
+├── manifests/
+│   └── init.pp
+</code></pre>
+<h3><code inline="">init.pp</code></h3>
+<pre><code class="language-puppet">class backup (
+  String $role,
+) {
+
+  $script_file = $role ? {
+    'app'  =&gt; 'backup-app.sh',
+    'db'   =&gt; 'backup-db.sh',
+    'mgmt' =&gt; 'backup-mgmt.sh',
+    default =&gt; fail("Unknown role: ${role}"),
+  }
+
+  file { '/opt/scripts':
+    ensure =&gt; directory,
+    owner  =&gt; 'root',
+    group  =&gt; 'root',
+    mode   =&gt; '0755',
+  }
+
+  file { '/opt/scripts/backup.sh':
+    source =&gt; "puppet:///modules/backup/${script_file}",
+    owner  =&gt; 'root',
+    group  =&gt; 'root',
+    mode   =&gt; '0755',
+  }
+
+  cron { 'backup-cron':
+    command =&gt; '/opt/scripts/backup.sh',
+    user    =&gt; 'root',
+    hour    =&gt; $role ? {
+      'app'  =&gt; ['0', '6', '12', '18'],
+      'db'   =&gt; ['1', '7', '13', '19'],
+      'mgmt' =&gt; ['2', '8', '14', '20'],
+    },
+    minute  =&gt; '0',
+    ensure  =&gt; present,
+  }
+}
+</code></pre>
+<hr>
+<h2>🧩 Step 5: Assign Puppet Class in site.pp</h2>
+<pre><code class="language-puppet">node 'app.e.internal' {
+  class { 'backup':
+    role =&gt; 'app',
+  }
+}
+
+node 'db.e.internal' {
+  class { 'backup':
+    role =&gt; 'db',
+  }
+}
+
+node 'mgmt.e.internal' {
+  class { 'backup':
+    role =&gt; 'mgmt',
+  }
+}
+</code></pre>
+<hr>
+<h2>🚀 Step 6: Apply the Puppet Module</h2>
+<p>On each node:</p>
+<pre><code class="language-bash">sudo puppet agent -t
+</code></pre>
+<hr>
+<h2>✅ Step 7: Test &amp; Verify</h2>
+<p>Check the file and cron job:</p>
+<pre><code class="language-bash">ls -l /opt/scripts/backup.sh
+crontab -l
+</code></pre>
+<p>Run backup manually:</p>
+<pre><code class="language-bash">sudo /opt/scripts/backup.sh
+</code></pre>
+<p>Verify files on the backup server:</p>
+<pre><code class="language-bash">ssh group-e@20.40.64.18
+ls ~/storage/app/
+ls ~/storage/db/
+ls ~/storage/mgmt/
+</code></pre>
+<hr>
+<h2>🔁 Manual Restore Example</h2>
+<pre><code class="language-bash">rsync -avz group-e@20.40.64.18:/home/group-e/storage/app/app-owncloud-2025-05-12_00-00/ /var/www/html/owncloud/
+</code></pre>
+<hr>
+<blockquote>
+<p>✅ Be sure to complete all setup before password authentication is disabled on the backup server.</p>
+</blockquote></body></html><!--EndFragment-->
+</body>
+</html>
