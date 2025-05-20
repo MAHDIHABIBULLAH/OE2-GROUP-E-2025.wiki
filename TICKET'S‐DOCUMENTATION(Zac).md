@@ -80,5 +80,9 @@
 #[8 - Set Up Nagios With Puppet.pdf](https://github.com/user-attachments/files/19645932/8.-.Set.Up.Nagios.With.Puppet.pdf)
 
 
+#[14 - NRPE Log Monitoring Implementation.pdf](https://github.com/user-attachments/files/20328265/14.-.NRPE.Log.Monitoring.Implementation.pdf)
+
+
+
 
 
