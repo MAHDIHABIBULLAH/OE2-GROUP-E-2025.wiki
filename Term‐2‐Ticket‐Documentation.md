@@ -373,6 +373,14 @@ TIMESTAMP=$(date +%F_%H-%M)
 mysqldump -u root -p'[your_password]' owncloud &gt; /tmp/owncloud.sql
 rsync -avz -e "ssh -i ~/.ssh/id_rsa" /tmp/owncloud.sql group-e@20.40.64.18:/home/group-e/storage/db/db-owncloudsql-$TIMESTAMP.sql
 </code></pre>
+
+### Updated db Script
+<pre><code
+#!/bin/bash
+TIMESTAMP=$(date +%F_%H-%M)
+mysqldump -u owncloud -p'your_secure_password' owncloud > /tmp/owncloud.sql
+rsync -avz -e "ssh -i ~/.ssh/id_rsa" /tmp/owncloud.sql group-e@20.40.64.18:/home/group-e/storage/db/db-owncloudsql-$TIMESTAMP.sql
+</code></pre>
 <h3>backup-mgmt.sh</h3>
 <pre><code class="language-bash">#!/bin/bash
 TIMESTAMP=$(date +%F_%H-%M)
@@ -481,5 +489,42 @@ ls ~/storage/mgmt/
 <blockquote>
 <p>✅ Be sure to complete all setup before password authentication is disabled on the backup server.</p>
 </blockquote></body></html><!--EndFragment-->
+
+# 327: Implement Automated MySQL Backups Using mysqldump -sophie
+
+### Created a user
+`CREATE USER 'owncloud'@'localhost' IDENTIFIED BY 'your_secure_password';
+GRANT ALL PRIVILEGES ON owncloud.* TO 'owncloud'@'localhost';
+FLUSH PRIVILEGES;
+`
+
+### Updated db script
+Before
+
+![7ed620fc-1014-44a2-8d17-8b4a6ca55cab](https://github.com/user-attachments/assets/5c0dc35c-355e-4d47-ac88-ebf785fcc388)
+
+After
+
+![3e42d1c7-1900-4c1e-8853-32e084ae1091](https://github.com/user-attachments/assets/f5f3fa58-a037-4158-91ad-6699dab7d958)
+
+### Code for Updated db script
+`TIMESTAMP=$(date +%F_%H-%M)
+mysqldump -u owncloud -p'your_secure_password' owncloud > /tmp/owncloud.sql
+rsync -avz -e "ssh -i ~/.ssh/id_rsa" /tmp/owncloud.sql group-e@20.40.64.18:/home/group-e/storage/db/db-owncloudsql-$TIMESTAMP.sql
+`
+
+I gave the backup-db.sh executable permissions so that i could test it 
+
+![057f73b3-dbc5-42ae-90d9-645eeccccbba](https://github.com/user-attachments/assets/f865a589-647a-44c3-8b20-ca95bd59c13a)
+
+Here it is in the off shore server 
+
+![fcc42211-24c8-45cc-a933-2cfeadfbb4d9](https://github.com/user-attachments/assets/3685aa24-2720-4456-9565-e90525bc4040)
+
 </body>
 </html>
+
+
+
+
+
