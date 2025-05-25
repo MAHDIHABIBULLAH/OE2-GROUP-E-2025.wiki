@@ -526,5 +526,128 @@ Here it is in the off shore server
 
 
 
+# TICKET NO 333 [Puppet-Managed OwnCloud User Creation for Client Onboarding](https://rt.dataraster.com/Ticket/Display.html?id=333)
+
+### Objective
+
+Automate the provisioning of OwnCloud user accounts for client onboarding using Puppet. This ensures:
+
+* Consistent and secure user creation
+* Enforced password policies
+* Secure credential handling
+* Reduced manual administrative effort
+
+---
+
+### Puppet Module Structure
+
+The module `owncloud_users` is organized as follows:
+
+```
+owncloud_users/
+├── files/
+│   └── create_oc_users.sh
+├── manifests/
+│   ├── init.pp
+│   └── config.pp
+└── templates/
+    └── user_list.csv.erb
+```
+
+* `files/create_oc_users.sh`: Bash script for bulk user creation.
+* `manifests/init.pp`: Entry point for the module.
+* `manifests/config.pp`: Handles script deployment and execution.
+* `templates/user_list.csv.erb`: CSV format for credentials.
+
+---
+
+### Bash Script: `create_oc_users.sh`
+
+This script automates the creation of 20 OwnCloud users with secure passwords.
+
+**Features:**
+
+* Uses `/dev/urandom` for password generation
+* Leverages `occ` command for user creation
+* Stores credentials in a secure CSV
+
+```bash
+#!/bin/bash
+CSV_OUTPUT="/var/www/owncloud/user_list.csv"
+
+if [ ! -f "$CSV_OUTPUT" ]; then
+  echo "username,password" > "$CSV_OUTPUT"
+fi
+
+for i in $(seq -w 01 20); do
+  username="ocuser$i"
+  password=$(< /dev/urandom tr -dc 'a-zA-Z0-9' | head -c10)
+  sudo -u www-data env OC_PASS="$password" php /var/www/owncloud/occ user:add --password-from-env "$username"
+  echo "$username,$password" >> "$CSV_OUTPUT"
+done
+
+chmod 600 "$CSV_OUTPUT"
+echo "Created users saved in $CSV_OUTPUT"
+```
+
+---
+
+### Enforcing Password Reset
+
+To force users to reset their password on first login:
+
+1. Log in to OwnCloud as an admin
+2. Go to **Apps** and enable **Password Policy**
+3. Navigate to **Settings > Security**
+4. Enable: **"Enforce password change on first login"**
+
+---
+
+### Puppet Configuration
+
+#### `init.pp`
+
+```puppet
+class owncloud_users {
+  include owncloud_users::config
+}
+```
+
+#### `config.pp`
+
+```puppet
+class owncloud_users::config {
+  file { '/usr/local/bin/create_oc_users.sh':
+    ensure  => file,
+    mode    => '0750',
+    owner   => 'root',
+    group   => 'root',
+    source  => 'puppet:///modules/owncloud_users/create_oc_users.sh',
+  }
+
+  exec { 'create_owncloud_users':
+    command     => '/usr/local/bin/create_oc_users.sh',
+    path        => ['/usr/bin', '/usr/local/bin'],
+    refreshonly => true,
+    subscribe   => File['/usr/local/bin/create_oc_users.sh'],
+  }
+}
+```
+
+---
+
+### Delivering Credentials
+
+* Credentials are stored in: `/var/www/owncloud/user_list.csv`
+* Permissions: `600` (read/write root only)
+* Delivery: Secure channel (e.g., encrypted email, shared vault)
+* Clean-up: Delete the CSV after secure delivery is confirmed
+
+---
+
+### Summary
+
+This solution automates the secure creation of OwnCloud accounts using Puppet. It reduces manual errors, enforces security policies, and streamlines onboarding for new clients.
+
 
 
