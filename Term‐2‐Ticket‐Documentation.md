@@ -650,4 +650,78 @@ class owncloud_users::config {
 This solution automates the secure creation of OwnCloud accounts using Puppet. It reduces manual errors, enforces security policies, and streamlines onboarding for new clients.
 
 
+## Malware attack on db and apps 26/05/25 -sophie
+I ran the `sudo /opt/puppetlabs/bin/puppet agent –test` and got this error 
 
+![image](https://github.com/user-attachments/assets/9d237489-c0b5-412d-b4e8-be8e06b3b6b4)
+
+So I ran this command `sudo du -sh /* 2>/dev/null | sort -h`
+`du -sh /*` du stands for disk usage.
+`-s` means summarize, so it gives only the total size of each item instead of listing every file.
+`-h` means human-readable, so it shows sizes like K, M, or G (e.g., 5.2G instead of 5274323423 bytes).
+`/*` means look at everything in the root directory (/) — all top-level folders like /etc, /home, /var, etc.
+`2>/dev/null`
+This part suppresses error messages.
+Some directories (like /proc or /sys) can’t be read fully, so du might print errors.
+`2>` redirects stderr (error messages) to `/dev/null`, which is like a "black hole" that discards the output.
+`| sort -h`
+The `|` pipes the output of du into sort.
+sort `-h` sorts by human-readable size (i.e., understands K, M, G).
+So the output will be sorted from smallest to largest folder.
+
+![image](https://github.com/user-attachments/assets/12408cdc-552e-4660-a084-910107b5b2f5)
+
+`sudo du -sh /var/* 2>/dev/null | sort -h`
+
+![image](https://github.com/user-attachments/assets/f8914b86-3e68-4654-9a1e-980a72c5996f)
+
+![image](https://github.com/user-attachments/assets/bb657729-6440-4f62-97ac-6b53abc10625)
+
+Then i removed the diskbomb using `sudo rm -rf /var/tmp/diskbomb` and ran `df -h` to make sure the issue was gone 
+
+![image](https://github.com/user-attachments/assets/dad492eb-1f2a-48ce-bad2-b26c5f1787e1)
+
+I followed the same steps on the apps server 
+
+back on the db server I then had an issue with maria where it has permission issues
+
+I tried this command `sudo chown -R mysql:mysql /var/lib/mysql` the error was still there
+Then I tried `sudo chmod 750 /var/lib/mysql` and the issue still persisted so I ran this 
+`sudo chown -R mysql:mysql /var/lib/mysql
+sudo find /var/lib/mysql -type d -exec chmod 750 {} \;
+sudo find /var/lib/mysql -type f -exec chmod 640 {} \;
+`
+And the started it with `sudo systemctl start mysql`
+And checked with `sudo systemctl status mysql`
+
+It then worked but the stopped which made my think there must be a something going on and I then checked process using `pstree -p`  and saw this 
+
+![image](https://github.com/user-attachments/assets/4c0418ed-fc35-47be-8a43-4824e7102a3f)
+
+![image](https://github.com/user-attachments/assets/adf809c0-6401-4b09-a2e4-2f882a2e4b1e)
+
+I then looked used `ps aux | grep attack` and found that the attacks where in `/usr/local/bin/tmp` I then removed them using sudo rm <file name>`
+
+![image](https://github.com/user-attachments/assets/f28c2b9c-7809-4559-a797-17d77f06765d)
+
+Then I killed the processes and using `sudo kill -9 <file id num>
+
+![image](https://github.com/user-attachments/assets/5d26d010-f0c8-4966-a280-fc188d8f94ca)
+
+Ran `pstree -p` again 
+
+![image](https://github.com/user-attachments/assets/f2f4c567-6ce1-4705-af05-c5cc02482428)
+
+The malware is now dead 
+Then I redid the commands to give permissions
+`sudo find /var/lib/mysql -type d -exec chmod 750 {} \; && \
+sudo find /var/lib/mysql -type f -exec chmod 660 {} \; && \
+sudo chown -R mysql:mysql /var/lib/mysql 
+`
+
+![image](https://github.com/user-attachments/assets/a2a05bb0-1e65-402c-8bee-d1a7563f84ed)
+
+I restated mariadb 
+Using `sudo systemctl restart mariadb`
+
+![image](https://github.com/user-attachments/assets/355aa8ef-d88b-448f-a0c1-af51cf40e042)
