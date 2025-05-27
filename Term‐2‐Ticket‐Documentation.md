@@ -748,53 +748,93 @@ Using `sudo systemctl restart mariadb`
 
 ✅ Communication trail with stakeholders 
 
- Documentation should follow the standard incident response format as detailed below. 
+### MY NOTES 
 
-# Trigger/Root Cause(s): 
 
-Describe the underlying cause of the issue (e.g., malicious IP activity, vulnerability exploit, resource exhaustion, misconfiguration). 
+# Checking system resources and current state of vm 
+<img width="528" alt="Screenshot 2025-05-27 at 1 36 35 PM" src="https://github.c
+<img width="398" alt="Screenshot 2025-05-27 at 1 37 08 PM" src="https://github.com/user-attachments/assets/c29b762b-bbcd-4ff3-ae33-da35bf29cd75" />
+om/user-attachments/assets/8d3619e4-bb7a-4a6e-b575-97fde690bec3" />
+Port is down. Investigating further. The primary issue seems to be that MariaDB can’t create a test file, resulting it being unable to start. This causes ownCloud to not be able to connect. There also seems to be networking problems between the puppet master and puppet nodes?.  
 
-# Impact: 
+<img width="548" alt="Screenshot 2025-05-27 at 1 37 43 PM" src="https://github.com/user-attachments/assets/f5cbcdf6-e04c-417c-88b8-ab3bb03edf1c" />
 
-List impacted systems/services and how operations/users were affected. 
+There appears to be issues with the permissions of mysql.
 
- # Detection: 
 
-Describe how the issue was identified (e.g., monitoring alerts, manual reports, log analysis). 
 
- # Resolution Steps: 
+<img width="514" alt="Screenshot 2025-05-27 at 1 38 35 PM" src="https://github.com/user-attachments/assets/0e7750a7-ecb0-47bf-beeb-d2679be49986" />
 
-Provide a step-by-step description of actions taken to contain, investigate, and resolve the issue. 
+There are still issues.
+<img width="619" alt="Screenshot 2025-05-27 at 1 39 37 PM" src="https://github.com/user-attachments/assets/2c28db6d-451f-49c9-b614-69054949bc10" />
 
- # Correspondence with Affected Parties: 
+I stopped the simulated attack. We now need to rebuild the database. It appears to have been corrupted due to the attack. I need to reinstall it. 
 
-Include communication with the reporting Operations team member and the manager 
+Here are some of the commands I ran;
+sudo systemctl stop mariadb.service 
+sudo mv /var/lib/mysql /var/lib/mysql.corrupt 
+sudo mysql_install_db --user=mysql --basedir=/usr --datadir=/var/lib/mysql 
+sudo systemctl start mariadb.service 
+sudo systemctl status mariadb.service 
 
-# Before and After Evidence: 
+The configuration is now Successful.
 
-Screenshots, logs, or command outputs showing system state before and after remediation. 
+### Trigger/Root Cause(s): 
 
- # Sub Tickets (if any): 
+Permissions Error with mysql (at first i thought it was this? So I ran all that chmod stuff). Not sure if this was needed to be fixed. 
 
-Include IDs or links to any related or delegated sub-tasks. 
+The main thing I found was that well owncloud was not starting.  
 
- # Time Taken: 
+### Impact (List impacted systems/services and how operations/users were affected) 
 
-Total time spent investigating and resolving the issue. 
+OwnCloud was unable to start. Mariadb/mysql was fully down.  
+
+ 
+
+### Detection: (Describe how the issue was identified (e.g., monitoring alerts, manual reports, log analysis).) 
+
+Nagios picked up a critical error, saying ownCloud was down.  
+
+### Resolution Steps; 
+
+(MORE IN DEPTH ABOVE)... 
+
+Owncloud was down. This was because the mariadb could not create a test fiel d(or initilise).  
+
+It could not initilise due to the fact that there was a simulated attack script running. I disabled it.  
+
+Then I tried to restart but it seemed like the mysql(db) thing was corrupt. From here, I moved the corrupt files into a temp directory for backup and reinstalled it. (Took a bit of tweaking) but this did seem to work. I restart the services then it all worked. 
+
+### CORRESPONDANCE; 
+Sophie had alaerted me as to the ticket, and delegated it to me, I (Zac) spent a while and fix it and it manged to work. Mahdi, Chimmed in at the right time and was there for support if need be, but it did all seem to be operational. Mahdi ran some tests of the ticket to confirm it was operational. Sophie was doing another ticket at the time. Mahdi also ran and configured fail2ban
+
+
+### ERROR MESSAGE
+“CRITICAL 	05-26-2025 01:21:44 	0d 10h 36m 30s 	3/3 	HTTP CRITICAL: HTTP/1.1 599 Broken - string 'ownCloud' not found on 'https://group-e.op-bit.nz:443/index.php/login' - 342 bytes in 0.035 second response time” 
+
+This has been solved.
+
+
+### Subtickets
+??
+
+
+### Time Taken
+Zac - 2 hours to fix issue, 2 hours for documentation
+Mahdi - ???
+
+
+### Lessons Learned
+Zac – I have a deeper understanding on how these vms are configured, the interplay between puppetmaster, how nagios works and what steps to take. As well as how to document properly.  
+
+### Mahdis Documentation
+<img width="624" alt="Screenshot 2025-05-27 at 1 44 41 PM" src="https://github.com/user-attachments/assets/34e711b6-508a-4331-b715-1a0709cf0253" />
+<img width="425" alt="Screenshot 2025-05-27 at 1 45 02 PM" src="https://github.com/user-attachments/assets/716f4de3-8b8f-45e9-ab26-395b1f9c5407" />
+
 
   
 
-# Lessons Learned: 
 
-Key takeaways or process improvements identified from this incident. 
-
- # Tools/Action Items: 
-
-List any tools, scripts, or configurations used . 
-
- # Priority: 
-
-• High (This ticket is part of our ongoing assessment 2 team-operation exercise) 
 
   
 
