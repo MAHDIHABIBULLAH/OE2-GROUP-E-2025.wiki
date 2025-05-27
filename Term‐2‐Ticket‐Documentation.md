@@ -725,3 +725,77 @@ I restated mariadb
 Using `sudo systemctl restart mariadb`
 
 ![image](https://github.com/user-attachments/assets/355aa8ef-d88b-448f-a0c1-af51cf40e042)
+
+
+
+
+
+
+
+
+
+
+#### 344 - Investigate Possible Security Breach – Service Outage on Multiple Servers
+
+
+ 
+
+### For This Ticket I have to achieve: 
+
+✅ Any commands, tools, or scripts used for detection and/or resolution 
+
+✅ Steps to mitigate current issues and prevent future reoccurrence 
+
+✅ Communication trail with stakeholders 
+
+ Documentation should follow the standard incident response format as detailed below. 
+
+# Trigger/Root Cause(s): 
+
+Describe the underlying cause of the issue (e.g., malicious IP activity, vulnerability exploit, resource exhaustion, misconfiguration). 
+
+# Impact: 
+
+List impacted systems/services and how operations/users were affected. 
+
+ # Detection: 
+
+Describe how the issue was identified (e.g., monitoring alerts, manual reports, log analysis). 
+
+ # Resolution Steps: 
+
+Provide a step-by-step description of actions taken to contain, investigate, and resolve the issue. 
+
+ # Correspondence with Affected Parties: 
+
+Include communication with the reporting Operations team member and the manager 
+
+# Before and After Evidence: 
+
+Screenshots, logs, or command outputs showing system state before and after remediation. 
+
+ # Sub Tickets (if any): 
+
+Include IDs or links to any related or delegated sub-tasks. 
+
+ # Time Taken: 
+
+Total time spent investigating and resolving the issue. 
+
+  
+
+# Lessons Learned: 
+
+Key takeaways or process improvements identified from this incident. 
+
+ # Tools/Action Items: 
+
+List any tools, scripts, or configurations used . 
+
+ # Priority: 
+
+• High (This ticket is part of our ongoing assessment 2 team-operation exercise) 
+
+  
+
+
