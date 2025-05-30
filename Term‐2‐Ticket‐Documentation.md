@@ -832,9 +832,264 @@ Zac – I have a deeper understanding on how these vms are configured, the inter
 <img width="425" alt="Screenshot 2025-05-27 at 1 45 02 PM" src="https://github.com/user-attachments/assets/716f4de3-8b8f-45e9-ab26-395b1f9c5407" />
 
 
-  
+# TICKET NO 350 [System Hardening & Patch Management Implementation](https://rt.dataraster.com/Ticket/Display.html?id=350)
 
 
+
+# 📌 Puppet + Nagios SSH Monitoring & System Hardening (Assessment 2 Resolution)
+
+## 🎯 Objective
+
+Resolve two critical tickets as part of Assessment 2 – Team Operations:
+
+1. **Monitor and alert on SSH login failures** using a custom NRPE plugin and Nagios alerting.
+2. **Harden all servers and automate package updates using Puppet**, including:
+   - Security patches
+   - SSH config hardening
+   - Fail2Ban protection
+   - Centralized Nagios monitoring
+
+## 🖥️ Assigned Servers
+
+- `mgmt-e` (Nagios + Puppet Master)
+- `apps-e`
+- `backup-e`
+- `db-e`
+
+## 📂 Puppet Module Directory Used
+
+```bash
+/etc/puppetlabs/code/modules/
+```
+
+Modules created:
+- `nrpe`
+- `ssh_hardening`
+- `fail2ban`
+- `update`
+
+## ✅ Puppet NRPE Monitoring for SSH Login Failures
+
+### 🔧 1. Puppet Module: `nrpe/init.pp`
+
+```puppet
+class nrpe {
+  package { 'nagios-nrpe-server':
+    ensure => installed,
+  }
+
+  file { '/usr/local/nagios/libexec':
+    ensure => directory,
+    owner  => 'nagios',
+    group  => 'nagios',
+    mode   => '0755',
+  }
+
+  file { '/usr/local/nagios/libexec/check_syslog_errors.sh':
+    ensure => file,
+    owner  => 'nagios',
+    group  => 'nagios',
+    mode   => '0755',
+    source => 'puppet:///modules/nagios/check_syslog_errors.sh',
+  }
+
+  file { '/etc/nagios/nrpe.cfg':
+    ensure  => file,
+    owner   => 'root',
+    group   => 'root',
+    mode    => '0644',
+    source  => 'puppet:///modules/nrpe/nrpe.cfg',
+  }
+
+  service { 'nagios-nrpe-server':
+    ensure    => running,
+    enable    => true,
+    subscribe => File['/etc/nagios/nrpe.cfg'],
+  }
+}
+```
+
+### 🧠 2. Custom NRPE Commands (`nrpe.cfg`)
+
+```ini
+allowed_hosts=mgmt-e,13.75.182.196
+
+command[check_nrpe_daemon]=/usr/lib/nagios/plugins/check_procs -c 1:1 -C nrpe
+command[check_ssh_failures]=/usr/lib/nagios/plugins/check_ssh_failures.sh
+```
+
+### 📜 3. SSH Failure Script (`check_ssh_failures.sh`)
+
+```bash
+#!/bin/bash
+FAILS=$(grep "Failed password" /var/log/auth.log | wc -l)
+THRESHOLD=4
+
+if [ "$FAILS" -gt "$THRESHOLD" ]; then
+  echo "CRITICAL - $FAILS failed SSH logins"
+  exit 2
+else
+  echo "OK - $FAILS failed SSH logins"
+  exit 0
+fi
+```
+
+Location: `/usr/lib/nagios/plugins/check_ssh_failures.sh`  
+Permissions: `chmod +x`
+
+### 🧪 4. Validation for SSH Alerts
+
+Simulated brute-force attempts:
+```bash
+for i in {1..6}; do ssh invaliduser@localhost; done
+```
+
+Nagios returned:
+```
+CRITICAL - 17295 failed SSH logins
+```
+
+### ❌ 5. Fixed NRPE Daemon Process CRITICAL
+
+Problem:
+```
+PROCS CRITICAL: 3 processes with command name 'nrpe'
+```
+
+Fix:
+```bash
+sudo pkill -f nrpe
+sudo systemctl restart nagios-nrpe-server
+```
+
+Validated:
+```bash
+ps aux | grep nrpe
+# Only 1 NRPE process should remain
+```
+
+## 🛡️ Puppet System Hardening (SSH + Fail2Ban + Updates)
+
+### 🔁 6. Package Update Module (`update/init.pp`)
+
+```puppet
+exec { 'apt-update':
+  command     => '/usr/bin/apt-get update',
+  path        => ['/usr/bin', '/usr/sbin'],
+}
+
+exec { 'apt-upgrade':
+  command     => '/usr/bin/DEBIAN_FRONTEND=noninteractive apt-get upgrade -yq',
+  path        => ['/usr/bin', '/usr/sbin'],
+  environment => ['DEBIAN_FRONTEND=noninteractive'],
+  require     => Exec['apt-update'],
+}
+```
+
+Validation:
+```bash
+apt list --upgradable
+# No packages should be shown
+```
+
+### ⚙️ 7. Enable Auto Updates
+
+```puppet
+file { '/etc/apt/apt.conf.d/20auto-upgrades':
+  ensure  => file,
+  content => "APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+",
+  owner   => 'root',
+  group   => 'root',
+  mode    => '0644',
+}
+```
+
+### 🔐 8. SSH Hardening Puppet Code (`ssh_hardening/init.pp`)
+
+```puppet
+file_line { 'Disable Root Login':
+  path  => '/etc/ssh/sshd_config',
+  line  => 'PermitRootLogin no',
+  match => '^PermitRootLogin',
+  notify => Service['ssh'],
+}
+
+file_line { 'Set Login Grace Time':
+  path  => '/etc/ssh/sshd_config',
+  line  => 'LoginGraceTime 30s',
+  match => '^LoginGraceTime',
+  notify => Service['ssh'],
+}
+
+file_line { 'Set MaxAuthTries':
+  path  => '/etc/ssh/sshd_config',
+  line  => 'MaxAuthTries 4',
+  match => '^MaxAuthTries',
+  notify => Service['ssh'],
+}
+
+service { 'ssh':
+  ensure => running,
+  enable => true,
+}
+```
+
+### 🚫 9. Fail2Ban Setup via Puppet (`fail2ban/init.pp`)
+
+```puppet
+package { 'fail2ban':
+  ensure => installed,
+}
+
+file { '/etc/fail2ban/jail.local':
+  ensure  => file,
+  content => "[sshd]
+enabled = true
+port = ssh
+filter = sshd
+logpath = /var/log/auth.log
+maxretry = 4
+bantime = 1800
+findtime = 900
+",
+  owner   => 'root',
+  group   => 'root',
+  mode    => '0644',
+  notify  => Service['fail2ban'],
+}
+
+service { 'fail2ban':
+  ensure => running,
+  enable => true,
+}
+```
+
+## ✅ Validation Table
+
+| Item                                | Validation                                   | Status |
+|-------------------------------------|----------------------------------------------|--------|
+| Puppet agent ran without error      | `puppet agent --test`                        | ✅ OK  |
+| Packages up-to-date                 | `apt list --upgradable`                      | ✅ OK  |
+| SSH Root login disabled             | `grep Root /etc/ssh/sshd_config`             | ✅ OK  |
+| LoginGraceTime and MaxAuthTries     | `sshd -T`                                    | ✅ OK  |
+| Fail2Ban jail active                | `fail2ban-client status sshd`                | ✅ OK  |
+| NRPE Daemon Process monitored       | Nagios alert returns `OK`                    | ✅ OK  |
+| SSH Login Failures detected         | Custom NRPE script returns correct status    | ✅ OK  |
+
+## 📄 Summary
+
+- All tasks defined in both tickets are **fully completed**.
+- All Puppet manifests are **modular, idempotent, and documented**.
+- All alerts are functional in **Nagios via NRPE**.
+- Security hardening and auto-updates are **enforced via Puppet**.
+
+## 🧑‍💻 Prepared By
+
+- **Group:** group-e  
+- **Assessment:** Year 3 – Assessment 2: Team Operations Exercise  
+- **Submission Date:** ✅ Before 30th May 2025  
 
   
 
