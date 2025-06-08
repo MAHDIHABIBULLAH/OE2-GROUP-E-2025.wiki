@@ -649,6 +649,64 @@ class owncloud_users::config {
 
 This solution automates the secure creation of OwnCloud accounts using Puppet. It reduces manual errors, enforces security policies, and streamlines onboarding for new clients.
 
+# #338: Self-Healing NRPE Service Implementation
+
+### Define Event Handler Command in commands.cfg
+In /etc/nagios4/objects/commands.cfg:
+
+```
+define command {
+  command_name    restart-nrpe-handler
+  command_line    sudo -u group-a /usr/local/bin/restart_nrpe.sh "$HOSTNAME$" "$SERVICESTATE$" "$STATETYPE$" "$SERVICEATTEMPT$"
+}
+```
+
+![{A18207CE-341E-4AA5-AF72-C7AA77690304}](https://github.com/user-attachments/assets/2f4481b0-5be5-43ac-93bf-e00a18c79f5e)
+
+### Create the Event Handler Script
+Path: /usr/local/bin/restart_nrpe.sh on mgmt-e:
+
+```
+#!/bin/bash
+
+REMOTE_HOST="$1"
+SERVICE_STATE="$2"
+STATE_TYPE="$3"
+SERVICE_ATTEMPT="$4"
+
+REMOTE_CMD="sudo systemctl restart nagios-nrpe-server.service"
+
+if [[ "$SERVICE_STATE" == "CRITICAL" ]]; then
+    echo "$(date): Restarting NRPE on $REMOTE_HOST due to CRITICAL state..."
+    ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no group-a@"$REMOTE_HOST" "$REMOTE_CMD"
+
+    if [ $? -eq 0 ]; then
+        echo "NRPE restarted successfully on $REMOTE_HOST"
+        exit 0
+    else
+        echo "Failed to restart NRPE on $REMOTE_HOST"
+        exit 2
+    fi
+else
+    echo "$(date): No restart needed for state $SERVICE_STATE"
+    exit 0
+fi
+```
+
+![{4A5C99C3-B2DC-4028-9222-E0344AEA4F92}](https://github.com/user-attachments/assets/5fdd8b87-a90f-4e87-a4ff-bc8c4e49cede)
+
+### Define nrpe alive 
+
+![{CA7D108B-1060-4DAD-ADBC-FF1B376A6021}](https://github.com/user-attachments/assets/1db31086-22d5-482d-9117-95920ab41150)
+
+### Ownership and permissions:
+
+```
+sudo chown nagios:nagios /usr/local/bin/restart_nrpe.sh
+sudo chmod 755 /usr/local/bin/restart_nrpe.sh
+```
+
+
 
 ## Malware attack on db and apps 26/05/25 -sophie
 I ran the `sudo /opt/puppetlabs/bin/puppet agent –test` and got this error 
