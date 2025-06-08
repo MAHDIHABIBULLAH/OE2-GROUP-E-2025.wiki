@@ -1149,6 +1149,46 @@ service { 'fail2ban':
 - **Assessment:** Year 3 – Assessment 2: Team Operations Exercise  
 - **Submission Date:** ✅ Before 30th May 2025  
 
-  
+# #356: Data Recovery & Password Reset for Ocusers 01 & 03
+### Password Reset
+
+Passwords were reset using the OwnCloud OCC command-line tool:
+```
+sudo -u www-data php /var/www/owncloud/occ user:resetpassword ocuser01
+sudo -u www-data php /var/www/owncloud/occ user:resetpassword ocuser03
+```
+
+![283ab767-dd93-46bb-ae88-d962f173de45](https://github.com/user-attachments/assets/f62a62aa-16dc-40df-a360-b074cb0ab551)
+
+Password hashes were also generated and checked for audit purposes:
+
+```
+php -r "echo password_hash('alejtPw6GU', PASSWORD_BCRYPT) . PHP_EOL;"
+php -r "echo password_hash('T07AREJjCi', PASSWORD_BCRYPT) . PHP_EOL;"
+```
+
+![53511896-1a9a-4a4a-9020-6f383fc23043](https://github.com/user-attachments/assets/e6f52375-650a-41c9-a13a-8067b169f6e4)
+
+The new passwords were updated and put into the owncloud database 
+
+
+### Restore User Files
+Recovered data was restored from the backup directory and permissions were corrected:
+
+```
+sudo chown -R www-data:www-data /var/www/owncloud/data/ocuser01
+sudo chown -R www-data:www-data /var/www/owncloud/data/ocuser03
+```
+
+Once restored, each user's files were re-indexed:
+```
+sudo -u www-data php /var/www/owncloud/occ files:scan --path="ocuser01/files"
+sudo -u www-data php /var/www/owncloud/occ files:scan --path="ocuser03/files"
+```
+
+![1d090daf-e969-4f0c-94bb-8ae2f773907f](https://github.com/user-attachments/assets/b74b9dc1-a5ff-4dbb-ba71-ce8dd0711687)
+
+
+![965189c5-d1b3-4b29-8b3c-e55b90c61559](https://github.com/user-attachments/assets/ac8c2128-cf17-430a-be53-bb9d2db4623c)
 
 
